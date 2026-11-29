@@ -1,0 +1,22 @@
+.wear-ring-card{padding:15px 14px 16px;border:1px solid var(--line);background:var(--surface);border-radius:var(--panel-radius,16px)}
+.phone .wear-ring-card .section-head{margin:0;align-items:center;gap:12px}
+.phone .wear-ring-card h2{font-size:15px;margin:0}
+.phone .wear-ring-card .section-head>small{font-size:10px;color:var(--muted)}
+.wear-ring-visual{position:relative;width:100%;max-width:250px;aspect-ratio:1;margin:4px auto 0;border-radius:50%;background:radial-gradient(circle,#10152b 0,#10152b 48%,#11162b80 65%,transparent 72%)}
+.wear-ring-visual video{display:block;width:100%;height:100%;object-fit:contain;-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 65%,#000 73% 90%,transparent 98%);mask-image:radial-gradient(circle closest-side,transparent 0 65%,#000 73% 90%,transparent 98%)}
+.wear-ring-center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#d8ceff}
+.phone .wear-ring-center svg{width:32px;height:32px;stroke-width:1.2}
+.wear-contact-statuses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:5px}
+.wear-contact{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0;padding:9px 3px;border:1px solid var(--line);border-radius:10px}
+.wear-contact strong{font-size:12px;font-weight:550}
+.wear-contact>span{display:flex;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.5;color:var(--muted)}
+.phone .wear-contact svg{width:12px;height:12px;color:var(--accent)}
+.wear-contact.needs-adjustment{border-color:#dfb77899;background:#c7963912}
+.wear-contact.needs-adjustment>span,.phone .wear-contact.needs-adjustment svg{color:#deb985}
+.phone[data-theme=light] .wear-contact.needs-adjustment>span,.phone[data-theme=light] .wear-contact.needs-adjustment svg{color:#86601e}
+.wear-contact.offline{border-style:dashed}
+.phone .wear-signals>[data-a=wear-waves]{margin:5px 0 18px;justify-content:flex-start}
+@media(max-width:360px){.wear-ring-card{padding:13px 10px}.wear-contact-statuses{gap:5px}.wear-contact>span{font-size:9px}.wear-ring-visual{max-width:230px}}
+.phone[data-theme=dark] .wear-ring-visual{background:none}
+.phone[data-theme=dark] .wear-ring-visual video{mix-blend-mode:screen}
+.phone[data-theme=light] .wear-ring-visual{background:#10152b;box-shadow:inset 0 0 0 1px #635b8a55}
