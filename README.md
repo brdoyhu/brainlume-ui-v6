@@ -1,16 +1,17 @@
-# Brainlume UI — V7 UE / Visual edition
+# Brainlume UI — V8 Spectral
 
-Updated 2026-11-29. Latest complete interactive design preview at the existing Pages URL.
+Published 2026-12-04 at the existing GitHub Pages address.
 
-- App: index.html
-- Navigation and screen preview: board.html
-- All pages and states: pages.html
-- Appearance comparison: appearance.html
+- App: `index.html`
+- Screen navigation: `board.html`
+- Complete pages and states: `pages.html`
+- Light/dark comparison: `appearance.html`
+- Previous published V7: `archive/v7/board.html`
 
-Supports English / Simplified Chinese and light / dark / system appearance. Defaults to English when no language is specified. Mobile header provides EN / 中 switching, also available in Device → Appearance & language. All signals, device status and activity samples are illustrative; no real account, hardware or backend connection.
+Includes the latest blue-violet Spectral UI, visible headset-contact checking, always-playing headset-fit rings, visual EEG reports and personal trends, five-option fatigue check-in, luminous planned-duration dial, and aligned home check-in options.
 
-Includes official proportion-preserved logo and user-provided model photography. Gradient Waves attribution and license: assets/vendor/react-bits/LICENSE.md.
+Retains the December UE flow, English default, mobile English/Chinese switch, light/dark/system appearance, calm eyes-open/closed collection, and three-second prototype timing. All signals, records, recommendations, and device states are illustrative. There is no connected account service, actual EEG hardware, music output, or light controller.
 
-November 19 update: aligned with the November 18 UE, fixed session controls, clearer result summaries, four-period EEG progress, readable frequency-band controls, separate trends and dated activity views, and consistent V7 controls.
+The official logo keeps its proportions. User-provided headset/model imagery is included. Gradient Waves attribution and license: `assets/vendor/react-bits/LICENSE.md`.
 
-November 29 release: calm eyes-open/closed collection screens, focus and meditation guidance with EEG before and after light, and the supplied blue-violet counter-rotating rings on the headset-fit page. The current preview uses three seconds per EEG period, light stage and optional rest; it shows no test-timing label.
+The previous root release remains recoverable in Git history and is also available in the V7 archive. Compatibility links `compare.html` and `v6-reference.html` remain supported.

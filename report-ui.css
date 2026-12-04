@@ -1,0 +1,219 @@
+/* Report visuals: one source per chart, readable values, consistent legends. */
+.phone{--report-track:#393c54;--report-green:#91e6c3;--report-blue:#91c6f6;--report-warning:#efc48f}
+.phone[data-theme=light]{--report-track:#deddeb;--report-green:#206e54;--report-blue:#326895;--report-warning:#88591d}
+.phone .report-panel{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:16px;margin:0 0 16px;min-width:0;color:var(--text);box-shadow:none}
+.phone .report-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.phone .report-panel-heading h1,.phone .report-panel-heading h2{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:0;margin:0;color:var(--text)}
+.phone .report-panel-heading svg,.phone .report-metric-grid h2 svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.phone .report-panel-heading>small,.report-example{font-size:10px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.report-example{padding:3px 7px;border:1px solid var(--line);border-radius:6px}
+.phone .report-assessment{background:linear-gradient(130deg,var(--tint),var(--surface) 76%);margin-bottom:0}
+.phone .report-assessment-body{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:14px;margin:0 0 16px}
+.phone .report-assessment-body>div:last-child{min-width:0}
+.phone .report-state-value{display:block;font-size:25px;line-height:1.2;letter-spacing:-.6px;font-weight:600;text-wrap:balance}
+:root[data-lang=zh] .phone .report-state-value{font-size:25px;letter-spacing:0}
+.phone .report-assessment-body p{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0;text-wrap:pretty}
+.report-state-gauge{position:relative;width:100px;aspect-ratio:1}
+.phone .report-state-gauge>svg{display:block;width:100%;height:100%}
+.report-state-gauge>span{position:absolute;inset:24px;display:grid;place-items:center;color:var(--accent)}
+.phone .report-state-gauge>span svg{width:32px;height:32px}
+.report-gauge-ends{display:flex;justify-content:space-between;position:absolute;bottom:1px;left:16px;right:16px}
+.phone .report-gauge-ends small{font-size:9px;color:var(--muted)}
+.report-state-symbol{width:88px;height:88px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--accent)}
+.phone .report-state-symbol svg{width:36px;height:36px}
+.report-assessment-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted)}
+.report-assessment-meta>span{display:flex;align-items:center;gap:5px;font-size:10px}
+.phone .report-assessment-meta svg{width:13px;height:13px}
+.phone .report-assessment-meta small{font-size:10px;line-height:1.4}
+.phone .report-assessment+details{margin:0 0 16px;padding:0;border:0;background:transparent}
+.phone .report-assessment+details summary{font-size:11px;min-height:36px;color:var(--muted)}
+.report-warning .report-state-symbol{color:var(--report-warning);border-color:var(--report-warning)}
+.phone .report-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.phone .report-metric-grid .report-panel{margin:0;padding:14px 12px;display:flex;flex-direction:column}
+.phone .report-metric-grid h2{display:flex;gap:6px;align-items:flex-start;font-size:11px;line-height:1.4;font-weight:500;margin:0 0 12px;color:var(--muted)}
+.phone .report-metric-grid h2 svg{width:16px;height:16px}
+.phone .report-metric-number{font-size:38px;font-weight:520;letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:14px}
+.phone .report-metric-number small{font-size:16px;font-weight:400;letter-spacing:0;margin-left:3px;color:var(--muted)}
+.phone .report-metric-grid p{font-size:10px;color:var(--muted);line-height:1.4;margin:8px 0 0}
+.report-quality-bar{height:6px;border-radius:4px;background:var(--report-track);overflow:hidden;margin-top:auto}
+.report-quality-bar>i{display:block;height:100%;border-radius:inherit;background:var(--report-green)}
+.report-rating-ticks{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:auto;height:6px}
+.report-rating-ticks i{background:var(--report-track);border-radius:3px}
+.report-rating-ticks i.filled{background:var(--accent)}
+.phone .report-eye-tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 16px;padding:3px;border-radius:10px}
+.phone .report-eye-tabs button{min-height:38px;font-size:11px;padding:7px 5px;border-radius:7px}
+.report-composition{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:10px;align-items:center}
+.report-donut{position:relative;max-width:160px;aspect-ratio:1;align-self:center;justify-self:center;width:100%}
+.phone .report-donut>svg{display:block;width:100%;height:100%}
+.report-donut>div{position:absolute;inset:20%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.phone .report-donut strong{font-size:27px;line-height:1.1;font-weight:540;letter-spacing:-.7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone .report-donut strong small{font-size:12px;font-weight:400;letter-spacing:0;margin-left:1px}
+.phone .report-donut span{font-size:11px;color:var(--muted)}
+.phone .report-band-legend{margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.report-band-legend>div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.report-band-legend dt{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;line-height:1.4}
+.report-band-legend dt i{width:6px;height:6px;border-radius:50%;background:var(--chart-color);flex:none}
+.phone .report-band-legend dt small{display:block;font-size:9px;color:var(--muted);white-space:nowrap}
+.phone .report-band-legend dd{font-size:15px;font-weight:550;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap;letter-spacing:-.2px}
+.phone .report-band-legend dd small{font-size:10px;font-weight:400;margin-left:1px;color:var(--muted)}
+.phone .report-chart-note{font-size:10px;line-height:1.5;color:var(--muted);margin:12px 0 0;text-wrap:pretty}
+.phone .report-bands>details{background:none;border:0;border-top:1px solid var(--line);padding:0;margin:14px 0 0;border-radius:0}
+.phone .report-bands>details>summary{font-size:11px;min-height:40px;padding:7px 0}
+.phone .report-bands .butterfly-plot{width:100%;height:auto;display:block}
+.phone .report-bands .butterfly-bands{margin-top:12px}
+.phone .report-bands .butterfly-band{min-height:48px}
+.phone .report-bands .butterfly-band strong{font-size:15px}
+.phone .report-no-data{text-align:center;padding:28px 18px}
+.report-empty-icon{display:grid;place-items:center;color:var(--muted);margin:0 auto 16px}
+.phone .report-empty-icon svg{width:36px;height:36px}
+.phone .report-no-data h2{font-size:16px;line-height:1.4;margin:0 0 8px}
+.phone .report-no-data p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.phone .report-details-link{margin-top:-4px;margin-bottom:24px;padding:8px 0;min-height:44px;font-size:12px;background:none;border:0;border-radius:0}
+.phone .report-details-link>svg:first-child{color:var(--accent)}
+.report-quality-overview{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.report-quality-dial{position:relative;width:100px;aspect-ratio:1;flex:none;display:grid;place-items:center}
+.phone .report-quality-dial>svg{position:absolute;inset:0;width:100%;height:100%}
+.phone .report-quality-dial>strong{font-size:28px;font-weight:550;letter-spacing:-.7px}
+.phone .report-quality-dial small{font-size:13px;font-weight:400;letter-spacing:0}
+.phone .report-quality-overview>div:last-child>strong{font-size:13px;color:var(--report-green);font-weight:550}
+.phone .report-quality-overview p{font-size:11px;color:var(--muted);margin:6px 0}
+.phone .report-quality-overview>div:last-child>span{font-size:10px;line-height:1.5;color:var(--muted)}
+.report-contact-chips{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.report-contact-chips>span{border:1px solid var(--line);padding:3px 6px;border-radius:5px;font-size:9px;line-height:1.4;color:var(--muted)}
+.phone .report-contact-chips>small{margin-left:auto;font-size:10px;color:var(--muted)}
+.report-compare-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.report-compare-values>div{display:flex;flex-direction:column;gap:10px}
+.report-compare-values>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.report-compare-values>div>span{font-size:12px;color:var(--muted)}
+.phone .report-compare-values strong{font-size:38px;line-height:1.1;font-weight:520;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.phone .report-compare-values strong small{font-size:14px;color:var(--muted);font-weight:400;margin-left:4px;letter-spacing:0}
+.phone .report-comparison .caption{font-size:10px;margin:12px 0 0}
+.phone[data-screen=features] .report-panel{margin-top:16px}
+.phone[data-screen=features] .report-bands{margin-top:20px}
+@media(max-width:360px){.phone .report-panel{padding:14px}.report-composition{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.phone .report-donut strong{font-size:23px}.phone .report-band-legend dd{font-size:14px}.phone .report-state-value{font-size:22px}.phone .report-assessment-body{grid-template-columns:86px minmax(0,1fr);gap:10px}.report-state-gauge{width:86px}.phone .report-metric-grid h2{font-size:10px}}
+:root[data-lang=zh] .phone .report-panel-heading h1{font-size:15px;line-height:1.4;letter-spacing:0}
+.phone .report-band-legend dt{font-size:12px}
+.phone .report-band-legend dt small{font-size:10px}
+.phone .report-band-legend dd{font-size:16px}
+.phone .report-chart-note{font-size:11px}
+:root[data-lang=en] .phone .report-metric-grid h2{min-height:31px}
+
+/* Fatigue check-in: five explicit, thumb-friendly native radio choices. */
+.phone[data-screen=self] .phone-main>h1{margin:12px 0 8px;font-size:29px}
+:root[data-lang=zh] .phone[data-screen=self] .phone-main>h1{font-size:28px}
+.phone .fatigue-choice-hint{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 20px}
+.fatigue-choices{display:flex;flex-direction:column;gap:8px}
+.phone .fatigue-choice{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;color:var(--text);transition:background-color .15s,border-color .15s}
+.fatigue-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.phone .fatigue-choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.phone .fatigue-choice.is-selected{border-color:var(--accent);background:var(--tint)}
+.fatigue-face{width:36px;height:36px;display:grid;place-items:center;flex:none;color:var(--muted)}
+.phone .fatigue-face svg{width:32px;height:32px;stroke-width:1.5}
+.fatigue-choice.is-selected .fatigue-face{color:var(--accent)}
+.fatigue-choice-label{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.phone .fatigue-choice-label small{font-size:13px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.phone .fatigue-choice-label strong{font-size:14px;font-weight:550;line-height:1.4}
+.fatigue-choice-check{width:22px;height:22px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none;color:var(--text)}
+.phone .fatigue-choice-check svg{width:15px;height:15px;opacity:0}
+.fatigue-choice.is-selected .fatigue-choice-check{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.phone .fatigue-choice.is-selected .fatigue-choice-check svg{opacity:1;stroke-width:2}
+.phone .fatigue-choice-optional{font-size:11px;line-height:1.5;margin:14px 0 0;color:var(--muted);text-align:center}
+.phone .fatigue-choice-footer .session-control-buttons>.secondary{flex:0 0 30%;font-size:12px}
+.phone .fatigue-choice-footer button:disabled{opacity:.42;cursor:default;box-shadow:none}
+@media(max-width:360px){.phone .fatigue-choice{padding:10px 12px;gap:10px}.fatigue-choice-label{gap:10px}.phone .fatigue-choice-label strong{font-size:13px}.phone[data-screen=self] .phone-main>h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.phone .fatigue-choice{transition:none}}
+.phone .fatigue-choice{flex-direction:row;margin:0}
+@media(max-height:780px){.phone .fatigue-choice{min-height:54px;padding-block:8px}.fatigue-choices{gap:6px}.phone .fatigue-choice-hint{margin-bottom:14px}}
+
+/* Personal trends share the report palette and chart grammar. */
+.phone{--trend-check:#91c6f6;--trend-light:#b9a3ff;--trend-combined:#f1b5da}
+.phone[data-theme=light]{--trend-check:#326895;--trend-light:#7746a0;--trend-combined:#9b477b}
+.phone[data-screen=trends] .trend-view-tabs{margin:0 0 18px;padding:3px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr}
+.phone .trend-view-tabs button{min-height:42px;font-size:12px;gap:7px;border-radius:9px}
+.phone .trend-view-tabs button svg{width:17px;height:17px}
+.phone .trend-fatigue-summary .report-panel-heading{align-items:center;margin-bottom:12px}
+.phone .trend-fatigue-summary h2{font-size:14px}
+.phone .trend-periods{display:flex;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;flex:none}
+.phone .trend-periods button{min-height:36px;min-width:42px;padding:5px 6px;font-size:10px;background:none;border:1px solid transparent;color:var(--muted);border-radius:6px}
+.phone .trend-periods button.selected{color:var(--text);border-color:var(--accent);background:var(--tint)}
+.trend-reading-summary{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px}
+.trend-reading-summary>div{display:flex;flex-direction:column;gap:4px}
+.phone .trend-reading-summary>div>strong{font-size:40px;font-weight:520;letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums}
+.phone .trend-reading-summary strong small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:4px}
+.phone .trend-reading-summary>div>span{font-size:11px;color:var(--muted)}
+.trend-reading-summary .trend-latest-reading{align-items:flex-end;border-left:1px solid var(--line);padding-left:18px}
+.phone .trend-reading-summary .trend-latest-reading>strong{font-size:25px;letter-spacing:-.5px}
+.phone .trend-latest-reading strong small{font-size:12px}
+.phone .trend-history-plot{display:block;width:100%;height:auto;aspect-ratio:310/158;overflow:visible}
+.trend-history-grid path{stroke:var(--line);stroke-width:.7;fill:none;stroke-dasharray:2 4}
+.trend-history-labels{fill:var(--muted);stroke:none;font-size:10px;font-family:inherit}
+.trend-history-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.trend-history-point{fill:var(--surface-solid);stroke:var(--accent);stroke-width:2}
+.trend-history-latest{fill:var(--accent);stroke:var(--surface-solid);stroke-width:2}
+.trend-data-meta{display:flex;justify-content:space-between;gap:8px;font-size:10px;line-height:1.5;color:var(--muted);margin-top:8px}
+.trend-data-meta strong{font-weight:550;color:var(--text)}
+.phone .trend-direction-note{margin:6px 0 0;font-size:10px;line-height:1.5;color:var(--muted)}
+.phone .trend-fatigue-summary>details{margin:12px 0 0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.phone .trend-fatigue-summary>details>summary{min-height:38px;font-size:11px;padding:8px 0}
+.trend-source-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.trend-source-table th,.trend-source-table td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.trend-source-table td,.trend-source-table thead th:last-child{text-align:right}
+.trend-source-table thead th{font-size:11px;color:var(--muted)}
+.phone .trend-usage-summary .report-panel-heading{margin-bottom:12px;flex-wrap:wrap}
+.trend-usage-composition{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center}
+.phone .trend-usage-ring strong{font-size:34px}
+.phone .trend-usage-ring strong small{font-size:12px;color:var(--muted);margin-left:3px}
+.trend-usage-legend{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
+.trend-usage-legend>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.trend-usage-legend dt{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.4;min-width:0}
+.trend-usage-legend dt i{display:block;width:6px;height:6px;border-radius:50%;flex:none}
+.trend-usage-legend dd{margin:0;font-size:16px;line-height:1.4;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+.phone .trend-usage-legend dd small{font-size:10px;font-weight:400;color:var(--muted);margin-left:3px}
+.phone .trend-calendar-link{display:flex;align-items:center;gap:6px;justify-content:flex-start;width:100%;min-height:44px;padding:12px 0 0;margin:14px 0 0;border:0;border-top:1px solid var(--line);color:var(--accent);background:none;font-size:12px;text-align:left}
+.phone .trend-calendar-link svg{width:17px;height:17px}
+.trend-calendar-link span{flex:1}
+.phone .trend-calendar .report-panel-heading{flex-wrap:wrap}
+.trend-calendar-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
+.trend-calendar-stats>div{display:flex;flex-direction:column;gap:6px}
+.trend-calendar-stats>div+div{border-left:1px solid var(--line);padding-left:18px}
+.phone .trend-calendar-stats strong{font-size:36px;font-weight:520;line-height:1.1;letter-spacing:-.9px;font-variant-numeric:tabular-nums}
+.phone .trend-calendar-stats strong small{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:3px}
+.phone .trend-calendar-stats span{font-size:11px;color:var(--muted)}
+.phone .trend-calendar .activity-weekdays{font-size:10px;margin-bottom:8px;gap:4px}
+.phone .trend-calendar .activity-grid{gap:5px}
+.phone .trend-calendar .activity-cell{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;height:44px;margin:0;padding:5px 0;border-radius:9px;font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--surface2);transform:none;box-shadow:none}
+.phone .trend-calendar .activity-cell.level-1{background:#243e5d;border-color:#4b779c;color:#d7ecff}
+.phone .trend-calendar .activity-cell.level-2{background:#352d53;border-color:#756499;color:#e3d7ff}
+.phone .trend-calendar .activity-cell.level-3{background:#493146;border-color:#9b6b92;color:#f5d8ee}
+.phone[data-theme=light] .trend-calendar .activity-cell.level-1{background:#e1edf9;border-color:#8bb2d5;color:#234b72}
+.phone[data-theme=light] .trend-calendar .activity-cell.level-2{background:#ece3ff;border-color:#b29acd;color:#5d3e94}
+.phone[data-theme=light] .trend-calendar .activity-cell.level-3{background:#f8e2ef;border-color:#c998b5;color:#803c67}
+.phone .trend-calendar .activity-cell.selected{outline:2px solid var(--accent);outline-offset:1px}
+.activity-marker{width:3px;height:3px;background:currentColor;border-radius:50%}
+.level-2 .activity-marker{border-radius:0;transform:rotate(45deg)}
+.level-3 .activity-marker{width:2px;height:2px;margin-right:4px;box-shadow:5px 0 0 currentColor}
+.phone .trend-calendar .activity-legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;font-size:10px;margin:18px 0}
+.trend-calendar .activity-legend .level-0{background:var(--report-track)}
+.trend-calendar .activity-legend .level-1{background:var(--trend-check)}
+.trend-calendar .activity-legend .level-2{background:var(--trend-light)}
+.trend-calendar .activity-legend .level-3{background:var(--trend-combined)}
+.trend-day-details{display:flex;align-items:center;gap:10px;padding:14px 0 0;margin:16px 0 0;border-top:1px solid var(--line)}
+.phone .trend-day-details>svg{width:23px;height:23px;color:var(--accent)}
+.trend-day-details>div{display:flex;flex-direction:column;gap:5px}
+.phone .trend-day-details strong{font-size:13px;font-weight:550;line-height:1.4}
+.phone .trend-day-details span{font-size:12px;color:var(--muted)}
+.phone .trend-calendar-hint,.phone .trend-calendar-note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 0 0}
+.phone .trend-calendar-note{font-size:10px}
+.phone .trend-recent .report-panel-heading{margin-bottom:6px}
+.phone .trend-recent .list-button{display:flex;align-items:center;gap:10px;padding:13px 0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;min-height:68px}
+.phone .trend-recent .list-button:last-child{border-bottom:0;padding-bottom:0}
+.phone .trend-record-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--tint);color:var(--accent);flex:none}
+.phone .trend-record-icon svg{width:18px;height:18px}
+.phone .trend-recent .list-button>span:nth-child(2){min-width:0;flex:1}
+.phone .trend-recent .list-button strong{font-size:13px;font-weight:550}
+.phone .trend-recent .list-button small{font-size:11px}
+.phone .trend-recent .list-button>svg:last-child{width:17px;height:17px}
+.phone .trend-calibration-entry{min-height:48px;font-size:12px}
+@media(max-width:360px){.phone .trend-fatigue-summary h2{font-size:12px}.phone .trend-periods button{min-width:38px;font-size:10px}.trend-usage-composition{gap:10px}.phone .trend-usage-ring strong{font-size:29px}.trend-usage-legend dt{font-size:10px}.trend-usage-legend dd{font-size:15px}.phone .trend-calendar .activity-grid{gap:3px}.phone .trend-calendar .activity-cell{border-radius:7px}}
+.phone .trend-calendar .trend-day-details{min-height:44px;margin:0 0 16px;padding:0;border:0}
+.phone .trend-calendar-hint{display:flex;align-items:center;min-height:44px;margin:0 0 16px}

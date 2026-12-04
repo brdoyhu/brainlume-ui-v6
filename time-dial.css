@@ -1,0 +1,26 @@
+/* Planned duration instrument; all light is decorative, the values retain the session protocol. */
+.phone .ue-plan-total.duration-panel{position:relative;isolation:isolate;margin:22px 0;padding:5px 12px 15px;border:1px solid #303957;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#121b3b 0%,#090d1b 55%,#090c17 100%);color:#f4f4ff;overflow:hidden}
+.phone .duration-panel::after{display:none}
+.phone .duration-panel .duration-instrument{position:relative;display:block;width:100%;aspect-ratio:320/190;margin:0;min-width:0}
+.phone .duration-panel .duration-dial-art{display:block;width:100%;height:100%;overflow:visible;fill:none}
+.duration-ticks{stroke:#566080;stroke-width:.7;opacity:.5}
+.duration-ticks .major{stroke:#8795bf;stroke-width:1}
+.duration-ticks .duration-side-arc{stroke:#8994bd;stroke-width:.6;opacity:.55}
+.phone .duration-panel .duration-core{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:90px;pointer-events:none}
+.phone .duration-panel .duration-core strong{font-family:'Avenir Next',var(--font);font-size:50px;font-weight:350;letter-spacing:-1.8px;line-height:1;font-variant-numeric:tabular-nums;color:#f4f6ff;text-shadow:0 1px 12px #8492ff3b}
+.phone .duration-panel .duration-core>span{font-size:11px;font-weight:400;line-height:1.3;letter-spacing:.7px;color:#c5cbed}
+.phone .duration-panel .duration-core>small{font-size:9px;line-height:1.4;letter-spacing:0;color:#9ea8ce;margin-top:3px}
+.phone .duration-panel .duration-side{position:absolute;top:49%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;max-width:56px;pointer-events:none}
+.duration-side-eeg{left:3px}
+.duration-side-light{right:3px}
+.phone .duration-panel .duration-side>span{font-size:10px;line-height:1.4;font-weight:500;color:#aebbdc}
+.phone .duration-panel .duration-side>strong{font-size:20px;font-weight:400;line-height:1;letter-spacing:-.4px;color:#edf1ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone .duration-panel .duration-side strong small{font-size:10px;letter-spacing:0;font-weight:400;color:#aebbdc}
+.phone .duration-panel>p{font-size:11px;line-height:1.6;color:#b6bfdb;text-align:center;margin:2px 0 0;padding:0 3px}
+.duration-aura{animation:duration-light-breath 5s ease-in-out infinite alternate}
+.duration-shimmer{transform-box:view-box;transform-origin:160px 93px;animation:duration-light-sweep 22s linear infinite}
+@keyframes duration-light-breath{from{opacity:.55}to{opacity:1}}
+@keyframes duration-light-sweep{to{transform:rotate(360deg)}}
+.phone[data-theme=light] .ue-plan-total.duration-panel{border-color:#4a527a;background:radial-gradient(ellipse at 50% 45%,#152047,#090d1b 60%);color:#f4f4ff}
+@media(max-width:360px){.phone .ue-plan-total.duration-panel{padding-inline:8px}.phone .duration-panel .duration-core strong{font-size:44px}.phone .duration-panel .duration-side>strong{font-size:18px}.phone .duration-panel .duration-side>span{font-size:9px}.phone .duration-panel>p{font-size:10px}.duration-side-eeg{left:0}.duration-side-light{right:0}}
+@media(prefers-reduced-motion:reduce){.duration-aura,.duration-shimmer{animation:none}}

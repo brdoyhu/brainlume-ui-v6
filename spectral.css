@@ -1,0 +1,211 @@
+/* V8 · Spectral / contrast, optics and generous type. All graphics are original CSS/SVG. */
+.phone{--font:-apple-system,BlinkMacSystemFont,'Avenir Next','PingFang SC',Arial,sans-serif;--control-radius:14px;--panel-radius:20px;--row-radius:12px;font-family:var(--font)}
+.phone[data-theme=dark]{--bg:#080b14;--text:#f4f4ff;--muted:#a6afc5;--accent:#b9a3ff;--button:#a892ff;--button-end:#c7b4ff;--surface:#131725;--surface2:#1c2135;--surface-solid:#191d2c;--tint:#28213f;--line:#49517080;--shadow:#02040b;--hot:#ff8eac;background:radial-gradient(ellipse at 100% 0%,#241b42 0%,transparent 42%),linear-gradient(155deg,#080b14,#0e1322 85%);color:var(--text)}
+.phone[data-theme=light]{--bg:#f4f4fb;--text:#15182a;--muted:#585d76;--accent:#6241bf;--button:#684cd0;--button-end:#8467e7;--surface:#ffffffbc;--surface2:#e7e3f7;--surface-solid:#fff;--tint:#e8e2fc;--line:#c8c7dc;--hot:#ac3658;background:radial-gradient(ellipse at 100% 0%,#e2d9fa,transparent 48%),#f4f4fb;color:var(--text)}
+.phone h1,.phone h2,.phone h3,.phone strong{font-family:var(--font)}
+.phone h1{font-size:32px;line-height:1.14;letter-spacing:-1.15px;font-weight:620}
+:root[data-lang=zh] .phone h1{font-size:28px;line-height:1.25;letter-spacing:0}
+.phone h2{font-size:17px;font-weight:620;letter-spacing:-.35px}
+.phone p,.phone small{font-family:inherit}
+.phone .phone-main{padding-left:22px;padding-right:22px}
+.phone[data-theme=dark] .primary,.phone[data-theme=dark] .actions>.primary{background:linear-gradient(105deg,#c7b7ff,#9c8af9);color:#17102f;border:1px solid #edddff55;box-shadow:0 5px 24px #a28aff26}
+.phone[data-theme=light] .primary{background:linear-gradient(110deg,#5941b5,#8263de);color:#fff}
+.phone button.primary,.phone button.secondary{border-radius:14px;min-height:48px}
+.phone button:active{filter:brightness(.96)}
+.phone .app-header:has(.logo){height:62px}
+.phone .app-header .logo{height:62px;min-height:62px}
+.phone .app-header .logo img{width:158px;height:auto;aspect-ratio:914/397;object-fit:contain}
+.phone[data-theme=dark] .app-header .icon-button,.phone[data-theme=dark] .mobile-language,.phone[data-theme=dark] .device-pill{background:#ffffff06;border-color:#ffffff20;color:#e2d9fa}
+.phone .app-nav{border-radius:0;box-shadow:none;margin:0;padding:8px 12px 16px;min-height:70px;left:0;right:0;bottom:0;border-width:1px 0 0}
+.phone[data-theme=dark] .app-nav,.phone[data-theme=dark] .session-action-bar{background:#0b0d17f5;border-color:#38394e}
+.phone[data-theme=light] .app-nav,.phone[data-theme=light] .session-action-bar{background:#f6f5fdfa;border-color:#d6d3e6}
+.phone .app-nav button.selected{color:var(--accent)}
+.phone .app-nav button.selected:after{background:var(--accent);width:20px}
+.phone .app-nav button svg{width:22px;height:22px}
+.phone .session-action-bar{padding-left:22px;padding-right:22px}
+.phone .card,.phone .eeg,.phone .wear-ring-card,.phone .band-distribution{box-shadow:none;border-color:var(--line);background:var(--surface)}
+.phone .card .section-head{margin-bottom:15px}
+.phone .segmented{background:var(--surface);border:1px solid var(--line)}
+.phone .segmented .selected,.phone[data-theme=dark] .segmented .selected{background:var(--tint);border-color:var(--accent);color:var(--text)}
+.phone .caption,.phone .lead{color:var(--muted)}
+.phone .list-button strong{font-size:15px}
+.phone .list-button small{font-size:12px}
+/* A luminous optical field, kept out of the eye-state collection screen. */
+.spectral-field{position:relative;pointer-events:none;isolation:isolate}
+.spectral-field svg{display:block;width:100%;height:auto;aspect-ratio:1;stroke-linecap:round;fill:none;overflow:visible;filter:drop-shadow(0 0 5px #9e8cff80)}
+.spectral-field::before{content:'';position:absolute;z-index:-1;inset:15%;border-radius:50%;background:radial-gradient(ellipse,#7f5ee951,transparent 68%);filter:blur(12px)}
+.spectral-home-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:166px;margin:2px -4px 11px;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 83% 70%,#242248 0%,#111625 50%,#0c101d 85%);color:#f7f5ff;border:1px solid #8c88d12b}
+.spectral-home-hero .hero-field{position:absolute;width:225px;right:-56px;top:-24px;z-index:-1;transform:rotate(7deg)}
+.spectral-home-hero .hero-field svg{animation:field-float 13s ease-in-out infinite alternate;transform-origin:50% 50%;mask-image:linear-gradient(90deg,#0000,#000 32%)}
+@keyframes field-float{from{transform:rotate(-8deg) scale(.98)}to{transform:rotate(13deg) scale(1.04)}}
+.spectral-home-hero .hero-copy{position:relative;z-index:1;padding:20px 16px;width:78%}
+.phone .spectral-home-hero p{font-size:12px;color:#b5b4d2;margin:0 0 9px}
+.phone .spectral-home-hero h1{font-family:var(--font);font-size:30px;font-weight:620;letter-spacing:-1.1px;line-height:1.13;color:#f7f5ff;margin:0 0 13px;text-shadow:0 1px 10px #080a16}
+:root[data-lang=zh] .phone .spectral-home-hero h1{font-size:27px;letter-spacing:0;line-height:1.25}
+.hero-technology{font-size:10px;font-weight:550;letter-spacing:.7px;color:#d6c3ff;display:flex;align-items:center;gap:6px}
+.hero-technology i,.example-indicator i{width:5px;height:5px;border-radius:50%;background:#ff8fac;box-shadow:0 0 8px #ff668c}
+.phone .awake-checkin{margin:0 0 17px;gap:6px}
+.phone .awake-option{min-height:44px;padding:9px 6px;gap:5px;font-size:11px;border-radius:12px;background:var(--surface);border-color:var(--line)}
+.phone .awake-option svg{width:17px;height:17px}
+.phone .awake-option[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+.spectral-scenes{display:flex;flex-direction:column;gap:10px}
+.phone .spectral-choice{position:relative;overflow:hidden;display:flex;align-items:center;text-align:left;gap:12px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--text);padding:11px 13px;min-height:65px;width:100%}
+.phone .spectral-choice .scene-label{min-width:0;flex:1}
+.phone .spectral-choice strong{display:block;font-size:14px;line-height:1.35;font-weight:610}
+.phone .spectral-choice small{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin-top:4px}
+.scene-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--tint);color:var(--accent);flex:none}
+.phone .scene-icon svg{width:22px;height:22px}
+.phone[data-theme=dark] .daily-tile{background:linear-gradient(110deg,#26213b,#131b2c 66%);border-color:#7d68bd80}
+.phone[data-theme=dark] .daily-tile::after{content:'';position:absolute;right:-12px;top:5px;width:70px;height:60px;border-radius:50%;border:1px solid #89b8ff40;box-shadow:inset 0 0 16px #8db7ff44;pointer-events:none}
+.spectral-group{padding:11px 0 0}
+.spectral-group-heading{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;gap:10px}
+.phone .spectral-group-heading h2{font-size:15px;line-height:1.3;margin:0}
+.spectral-group-heading span{font-size:10px;color:var(--muted);flex:none;letter-spacing:.3px}
+.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.phone .scene-grid .spectral-choice{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 9px 13px;min-height:97px;background:var(--surface);border-radius:14px}
+.phone .scene-grid .scene-icon{width:32px;height:32px;border-radius:9px}
+.phone .scene-grid .scene-icon svg{width:20px;height:20px}
+.phone .scene-grid strong{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.phone[data-theme=dark] .fatigue-tile{background:radial-gradient(ellipse at 0% 0%,#412334,#151827 80%)}
+.phone[data-theme=dark] .focus-tile{background:radial-gradient(ellipse at 0% 0%,#172f49,#131827 80%)}
+.phone[data-theme=dark] .meditation-tile{background:radial-gradient(ellipse at 0% 0%,#37264d,#151827 80%)}
+.fatigue-tile .scene-icon{color:var(--hot)}
+.phone[data-theme=dark] .focus-tile .scene-icon{color:#8fdaf7}
+.phone .learn-entry{margin:10px 0 8px;padding:12px 4px;border:0;border-radius:0;background:none}
+.phone .learn-entry strong{font-size:12px}
+/* Plans, measurement and session controls. */
+.spectral-plan-tag{display:flex;align-items:center;gap:7px;color:var(--accent)!important;font-size:12px}
+.spectral-plan-tag svg{width:18px;height:18px}
+.phone .ue-plan-total{border-top:0;border-bottom:1px solid var(--line);background:linear-gradient(115deg,var(--tint),transparent);border-radius:18px 18px 0 0;padding:26px 18px 20px}
+.phone .ue-plan-total strong{font-size:62px;font-weight:425;letter-spacing:-2px}
+.phone[data-screen=measure]{background:var(--bg)}
+.phone[data-screen=measure] .measurement-eye{background:var(--surface);border-color:var(--line);box-shadow:none}
+.phone .calm-time strong{font-size:62px;letter-spacing:-2px;font-weight:400}
+.phone .eeg,.phone .wear-ring-card{border-color:var(--line)}
+/* Assessment and recommended music / light are the first items on the result. */
+.spectral-assessment{overflow:hidden;isolation:isolate;position:relative;padding:16px 16px 13px;border-radius:20px;background:radial-gradient(ellipse at 90% 40%,#381c4b,#17172e 60%,#111522);border:1px solid #9a7fe45e;color:#f5f3ff;margin:2px 0 2px}
+.assessment-caption{display:flex;justify-content:space-between;align-items:center;gap:9px;color:#c5badb;font-size:11px;font-weight:500}
+.example-indicator{white-space:nowrap;display:flex;align-items:center;gap:5px;font-size:10px}
+.assessment-body{position:relative;min-height:115px;display:flex;align-items:center;isolation:isolate;margin:17px 0 12px}
+.assessment-copy{width:78%;position:relative;z-index:1}
+.phone .assessment-copy h1{font-family:var(--font);font-size:13px;line-height:1.3;letter-spacing:0;font-weight:500;color:#c9bdda;margin:0 0 9px}
+.assessment-value{display:block;font-size:27px;font-weight:600;letter-spacing:-.6px;line-height:1.15;color:#f7f4ff;overflow-wrap:anywhere}
+.phone .assessment-copy p{font-size:12px;line-height:1.55;color:#d1ccde;margin:9px 0 0;max-width:218px}
+.assessment-field{position:absolute;right:-61px;width:180px;top:-17px;z-index:-1;opacity:.9}
+.assessment-field svg{mask-image:linear-gradient(90deg,transparent 1%,#000 45%)}
+.state-low{background:radial-gradient(ellipse at 95% 40%,#193650,#141a2b 62%)}
+.state-high{background:radial-gradient(ellipse at 95% 40%,#4e2039,#1e1529 62%)}
+.state-unavailable .assessment-field{opacity:.28}
+.fatigue-spectrum{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 5px}
+.fatigue-spectrum>span{height:7px;border-radius:4px;background:#758cc855;position:relative}
+.fatigue-spectrum>span:nth-child(2){background:#a280d060}.fatigue-spectrum>span:nth-child(3){background:#d997ef70}.fatigue-spectrum>span:nth-child(4){background:#ff8ea75c}
+.fatigue-spectrum>span.current{background:#e5c6ff;box-shadow:0 0 12px #c89ef980}
+.fatigue-spectrum>span.current::after{content:'';position:absolute;left:calc(50% - 2px);top:-7px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #fff}
+.spectrum-labels{display:flex;justify-content:space-between;font-size:10px;color:#c4bfd8}
+.assessment-meta{border-top:1px solid #d6c5ff26;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding-top:10px;margin-top:11px;font-size:10px;color:#c9bfdc;line-height:1.4}
+.assessment-meta span:last-child{display:flex;align-items:center;gap:4px}
+.phone .assessment-meta svg{width:12px;height:12px}
+.spectral-assessment+details{margin:0 0 18px;padding:0 1px;border-top:0}
+.spectral-assessment+details summary{font-size:12px;min-height:38px}
+.recommend-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;gap:6px}
+.phone .recommend-title h2{font-size:16px;line-height:1.3;margin:0}
+.recommend-title>span{font-size:10px;color:var(--muted)}
+.recommend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.recommend-card{border-radius:16px;min-width:0;overflow:hidden;padding:12px 12px 13px;border:1px solid var(--line);background:var(--surface)}
+.phone .recommend-card h3{font-size:13px;font-weight:600;line-height:1.35;margin:10px 0 12px;overflow-wrap:anywhere}
+.phone[data-theme=dark] .music-recommend{background:radial-gradient(ellipse at 50% 0%,#193649,#111725 64%);border-color:#81c9f044}
+.phone[data-theme=dark] .light-recommend{background:radial-gradient(ellipse at 50% 0%,#41213d,#171729 75%);border-color:#b984db55}
+.phone[data-theme=light] .music-recommend{background:linear-gradient(#e0ecfa,#fff)}
+.phone[data-theme=light] .light-recommend{background:linear-gradient(#f0e0f1,#fff)}
+.recommend-art{height:65px;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;border-radius:10px}
+.sound-art{gap:3px;background:#080f1c;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.sound-art i{display:block;flex:none;width:2px;height:var(--wave-height);border-radius:5px;background:linear-gradient(0deg,#7c65f2,#9be9ff);box-shadow:0 0 9px #6692ff8c;}
+.nir-art{background:radial-gradient(ellipse,#522141 0%,#151327 64%,#0f1020)}
+.nir-art i,.nir-art b{position:absolute;width:53px;height:53px;border-radius:50%;border:1px solid #da9cfb;box-shadow:0 0 9px #e178e0a0;transform:rotate(-21deg) scaleY(.76)}
+.nir-art i:nth-child(2){width:47px;height:47px;border-color:#85c8ff;transform:rotate(20deg) scaleY(.81);box-shadow:0 0 8px #8fcaff90}
+.nir-art i:nth-child(3){width:37px;height:37px;border-color:#ff91aa;transform:rotate(-30deg) scaleY(.83);box-shadow:0 0 8px #ff759399}
+.nir-art b{width:4px;height:4px;right:calc(50% - 2px);top:calc(50% - 2px);background:#ffd3e4;border:0;box-shadow:0 0 17px 4px #f48bac}
+.optical-fields{display:flex;flex-direction:column;gap:9px}
+.optical-fields>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px;min-width:0}
+.optical-fields>div>span{font-size:11px;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+.optical-fields strong{white-space:nowrap;font-size:20px;line-height:1;font-weight:570;letter-spacing:-.45px;color:var(--text)}
+.optical-fields strong small{font-size:10px;letter-spacing:0;font-weight:400;color:var(--muted)}
+.phone .spectral-music-switch{display:flex;align-items:center;gap:9px;padding:11px 0;min-height:56px;width:100%;text-align:left;color:var(--text);background:none}
+.music-switch-icon{width:29px;height:29px;border-radius:8px;background:var(--tint);display:grid;place-items:center;color:var(--accent)}
+.phone .music-switch-icon svg{width:17px;height:17px}
+.music-switch-label{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.music-switch-label strong{font-size:13px;font-weight:550}.music-switch-label small{font-size:11px;color:var(--muted)}
+.music-toggle-knob{display:block;width:39px;height:23px;border-radius:20px;background:#77798b;position:relative;flex:none;transition:background-color .18s}
+.music-toggle-knob::after{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:white;transition:transform .18s ease-out}
+.music-toggle-knob.on{background:#8c74e3}.music-toggle-knob.on::after{transform:translateX(16px)}
+.phone .recommendation-note{font-size:11px;margin:9px 0 23px;line-height:1.5}
+.live-light-params{padding:14px 14px;border-radius:15px;border:1px solid var(--line);background:var(--surface);margin-top:14px}
+.live-light-params .optical-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.live-light-params .optical-fields>div{flex-direction:column;align-items:flex-start;gap:7px}
+.personal-orbit{position:relative;display:grid;place-items:center;width:240px;max-width:100%;aspect-ratio:1;margin:10px auto 25px}
+.personal-orbit .spectral-field{position:absolute;inset:0;opacity:.75}
+.personal-core{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:118px;height:118px;border-radius:50%;background:var(--surface-solid);border:1px solid var(--line);box-shadow:0 0 25px #927ce158}
+.personal-core svg{color:var(--accent)}.personal-core strong{font-size:30px;font-variant-numeric:tabular-nums}
+.phone .trend-chart{background:var(--surface);border-color:var(--line)}
+.phone .butterfly-band strong{font-size:22px}
+.phone .device-pill .status-dot{background:#70d8ba;box-shadow:0 0 7px #70d8ba66}
+.phone .device-pill .status-dot.offline{background:#9b96a7;box-shadow:none}
+@media(max-width:360px){.phone .phone-main{padding-left:18px;padding-right:18px}.phone .spectral-home-hero h1{font-size:27px}.spectral-home-hero .hero-field{width:200px;right:-64px}.scene-grid{gap:5px}.phone .scene-grid .spectral-choice{padding:10px 7px}.phone .scene-grid strong{font-size:11px}.recommend-grid{gap:7px}.recommend-card{padding:10px}.optical-fields>div>span{font-size:10px}.optical-fields strong{font-size:18px}.assessment-value{font-size:24px}.phone .calm-time strong{font-size:52px}.sound-art{gap:2px}}
+@media(prefers-reduced-motion:reduce){.spectral-home-hero .hero-field svg{animation:none}.phone .music-toggle-knob,.phone .music-toggle-knob::after{transition:none}}
+/* Override legacy per-screen palette and chrome, retaining the welcome image. */
+.phone[data-theme=dark][data-screen=home],.phone[data-theme=dark][data-screen=light]{background:radial-gradient(ellipse at 90% 8%,#261c44 0%,transparent 46%),linear-gradient(160deg,#080b14,#101322 86%)}
+.phone[data-theme=dark][data-screen=measure]{background:#080b14}
+.phone[data-theme=dark] .app-nav,.phone[data-theme=light] .app-nav{border-radius:0;margin:0;min-height:70px;padding:8px 12px 16px}
+.phone[data-theme=dark] button.primary:hover{background:linear-gradient(105deg,#d6c8ff,#ad9cfa);color:#17102f}
+.phone[data-theme=dark] .card,.phone[data-theme=dark] .rating-card,.phone[data-theme=dark] .band-distribution{background:var(--surface);border-color:var(--line)}
+.phone[data-theme=dark] input:not([type=range]),.phone[data-theme=dark] select,.phone[data-theme=dark] .modal{background:var(--surface-solid);border-color:var(--line);color:var(--text)}
+:root[data-lang=en] .phone[data-theme=dark] h1{font-family:var(--font);font-weight:600;letter-spacing:-1.15px;line-height:1.14}
+:root[data-lang=en] .phone[data-theme=dark] .spectral-home-hero h1{font-size:30px;line-height:1.13}
+:root[data-lang=en] .phone[data-theme=dark] .assessment-copy h1,:root[data-lang=zh] .phone .assessment-copy h1{font-family:var(--font);font-size:13px;line-height:1.4;font-weight:500;letter-spacing:0;margin:0 0 11px}
+:root[data-lang=zh] .phone .assessment-value{font-size:29px;line-height:1.16}
+.phone .ue-plan-total{position:relative;overflow:hidden;isolation:isolate}
+.phone .ue-plan-total::after{content:'';position:absolute;right:-23px;top:-32px;width:152px;height:152px;border-radius:50%;border:1px solid #a08cf671;background:radial-gradient(circle,transparent 52%,#8b72ff34 57%,transparent 62%);box-shadow:inset 0 0 20px #9b83ff60,0 0 25px #8771d345;transform:rotate(-18deg) scaleY(.87);z-index:-1;pointer-events:none}
+.phone[data-theme=light] .ue-plan-total::after{opacity:.65}
+.phone .app-header .icon-button{border-radius:12px}
+@media(max-width:650px){.phone .app-nav{position:relative;flex-shrink:0;inset:auto}.phone[data-screen=home] .phone-main.with-nav,.phone[data-screen=trends] .phone-main.with-nav,.phone[data-screen=device] .phone-main.with-nav{padding-bottom:14px}}
+.phone .guide-listen-symbol{position:relative;isolation:isolate;background:radial-gradient(circle,var(--surface-solid) 0%,var(--tint) 60%,transparent 100%);margin:18px auto 16px;width:100px;height:100px}
+.guide-listen-symbol>.guide-field{position:absolute;inset:-40px;z-index:-1;opacity:.8;mask-image:radial-gradient(circle,transparent 0 31%,#000 46%,#000 83%,transparent 99%)}
+.phone .guide-listen-symbol>svg{position:relative;z-index:1}
+.phone .music-live-note{font-size:11px;margin:0 0 12px;line-height:1.5}
+.phone .guide-voice-status{margin-bottom:10px}
+.phone .guide-listen-note{margin:10px auto 12px}
+.phone .guide-progress{margin-top:12px}
+@media(max-width:360px){.phone .guide-listen-symbol{width:85px;height:85px}.guide-listen-symbol>.guide-field{inset:-32px}}
+.phone .guide-listen-symbol .guide-field svg{width:100%;height:auto;aspect-ratio:1}
+.phone .guide-listen-symbol{width:84px;height:84px;margin-top:15px;margin-bottom:10px}
+.phone .guide-listen-symbol>.guide-field{inset:-27px;mask-image:radial-gradient(circle,transparent 0 25%,#000 42% 80%,transparent 99%)}
+.phone .guide-session-time strong{font-size:48px}
+.phone .guide-session-time{gap:3px}
+.phone[data-screen=light]:has(.guide-listen-symbol) .spectral-music-switch{min-height:46px;padding:7px 0}
+.phone .guide-listen-note{font-size:12px;margin-top:5px;margin-bottom:8px}
+.phone .guide-voice-status{margin:0 0 8px}
+.phone .guide-progress{margin:8px 0 7px}
+
+/* Align the NIR brain graphic to the center of the existing light timer. */
+.phone[data-screen=light] .light-orbit:has(.nir-sphere) .nir-sphere{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;opacity:.96}
+.phone[data-screen=light] .light-orbit:has(.nir-sphere)>div:last-child{isolation:isolate}
+.phone[data-screen=light] .light-orbit:has(.nir-sphere) #light-clock{position:relative;text-shadow:0 2px 24px var(--bg),0 1px 7px var(--bg)}
+.phone[data-screen=light] .light-orbit:has(.nir-sphere) span{text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}
+/* Give the lateral brain silhouette room to read at the existing resting-page footprint. */
+.phone[data-screen=restplan] .nir-sphere{position:relative;overflow:visible}
+.phone[data-screen=restplan] .nir-sphere canvas{position:absolute;width:190px;height:190px;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%)}
+/* Home check-in: equal columns, separate icon and label rows, stable feedback space. */
+.phone .home-checkin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.phone .home-checkin .awake-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:78px;margin:0;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-align:center;transition:border-color .15s,background-color .15s}
+.awake-option-icon{display:grid;place-items:center;width:26px;height:26px;color:var(--muted);flex:none}
+.phone .home-checkin .awake-option-icon svg{width:24px;height:24px;stroke-width:1.5}
+.phone .home-checkin .awake-option-label{display:block;max-width:100%;font-size:12px;font-weight:500;line-height:1.35;white-space:nowrap}
+.phone .home-checkin .awake-option[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--text);outline:1px solid var(--accent);outline-offset:-2px}
+.home-checkin .awake-option[aria-pressed=true] .awake-option-icon{color:var(--accent)}
+.awake-selection{position:absolute;right:7px;top:7px;display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:var(--accent);color:var(--bg);opacity:0;pointer-events:none}
+.phone .home-checkin .awake-selection svg{width:10px;height:10px;stroke-width:2.2}
+.home-checkin .awake-option[aria-pressed=true] .awake-selection{opacity:1}
+.phone .home-checkin+.awake-response{min-height:20px;font-size:11px;line-height:1.6;margin:9px 0 14px;color:var(--muted)}
+.phone .home-checkin .awake-option:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:360px){.phone .home-checkin{gap:7px}.phone .home-checkin .awake-option{padding:11px 6px;min-height:76px}.phone .home-checkin .awake-option-label{font-size:11px}.phone .home-checkin+.awake-response{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.phone .home-checkin .awake-option{transition:none}}
