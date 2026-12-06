@@ -951,7 +951,7 @@ else if(text==='of 01:00')translated='／01:00';
 }
 if(!translated){translated=text;for(const key of keys){if(!translated.includes(key))continue;const pattern=new RegExp('(?<![A-Za-z])'+escaped(key)+'(?![A-Za-z])','g');translated=translated.replace(pattern,zh[key]);}}
 return s.match(/^\s*/)[0]+translated+s.match(/\s*$/)[0];}
-function apply(root){if(!root)return;document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.documentElement.dataset.lang=lang;document.title=lang==='zh'?'Brainlume V8 Spectral — 中文交互预览':'Brainlume V8 Spectral';
+function apply(root){if(!root)return;document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.documentElement.dataset.lang=lang;document.title=lang==='zh'?'Brainlume V9 Immersive — 中文交互预览':'Brainlume V9 Immersive';
 if(lang!=='zh')return;
 for(const opt of root.querySelectorAll('option'))if(!opt.hasAttribute('value'))opt.setAttribute('value',opt.textContent);
 const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;const items=[];while(node=walker.nextNode())if(!['SCRIPT','STYLE','TEXTAREA','INPUT'].includes(node.parentElement?.tagName))items.push(node);items.forEach(n=>{n.textContent=t(n.textContent)});

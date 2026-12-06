@@ -1,0 +1,212 @@
+/* V9 · Immersive. Existing UE, scene-specific visual identities. */
+.phone .v9-home-intro{position:relative;min-height:143px;padding:10px 0 0;isolation:isolate;overflow:hidden}
+.phone .v9-home-intro>p{font-size:12px;margin:0 0 16px;color:var(--muted)}
+.phone .v9-home-intro h1{font-size:34px;line-height:1.12;letter-spacing:-1.1px;margin:0;position:relative;z-index:1;max-width:78%}
+.phone .v9-home-field{position:absolute;width:160px;right:-38px;top:-12px;opacity:.6;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.phone .v9-scenes{display:grid;gap:17px;margin-top:0}
+.phone .v9-scene{width:100%;margin:0;position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:82px;padding:14px 16px;text-align:left;color:var(--text);border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;transition:background-color .18s,border-color .18s,transform .18s}
+.phone .v9-scene:active{transform:scale(.985)}
+.phone .v9-scene:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.v9-scene-copy{position:relative;z-index:1;min-width:0}
+.phone .v9-scene strong{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.phone .v9-scene small{display:block;margin-top:5px;font-size:11px;color:var(--muted)}
+.phone .v9-mark{width:66px;height:66px;flex:none;display:inline-grid;place-items:center;color:#c6b1ff;position:relative}
+.v9-mark svg{width:100%;height:100%;filter:drop-shadow(0 3px 9px #ad8dff45)}
+.phone .v9-mark-focus{color:#a2d7ff}.phone .v9-mark-fatigue{color:#dbb5ff}.phone .v9-mark-rest{color:#ffb8d1}
+.phone .v9-mark-small{width:40px;height:40px}
+.phone .v9-scene-daily{min-height:77px;background:linear-gradient(110deg,var(--surface),#79b8fb12)}
+.phone .v9-scene-daily .v9-mark{width:54px;height:54px}
+.phone .v9-group-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.phone .v9-group-heading h2{font-size:16px;margin:0;font-weight:600}
+.phone .v9-group-heading>span{font-size:10px;color:var(--muted)}
+.phone .v9-scene-fatigue{background:linear-gradient(110deg,var(--surface),#be9eff17);min-height:84px}
+.phone .v9-guidance-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.phone .v9-guidance-pair .v9-scene{align-items:flex-start;flex-direction:column-reverse;gap:5px;padding:13px 14px;min-height:143px}
+.phone .v9-guidance-pair .v9-mark{height:66px;width:66px;align-self:flex-end;margin:-7px -5px -4px 0}
+.phone .v9-guidance-pair strong{font-size:14px;max-width:120px}
+.phone .v9-scene-focus{background:linear-gradient(140deg,var(--surface) 35%,#76baff20)}
+.phone .v9-scene-meditation{background:linear-gradient(140deg,var(--surface) 35%,#b194ff26)}
+.phone .v9-scene-rest{background:linear-gradient(110deg,var(--surface),#ed87b018);min-height:85px}
+.phone .v9-scenes+.learn-entry{margin-top:18px}
+.phone .recommend-card>.v9-mark{margin:0 0 10px}
+.phone .recommend-card{padding-top:15px}
+.phone[data-theme=light] .v9-mark{color:#7147bd}.phone[data-theme=light] .v9-mark-focus{color:#256eb2}.phone[data-theme=light] .v9-mark-fatigue{color:#8852ae}.phone[data-theme=light] .v9-mark-rest{color:#b9497d}
+/* A single visual centre: the time stays readable inside a moving aperture. */
+.phone.v9-immersive-phone{background:var(--bg)}
+.phone.v9-immersive-phone .phone-main{padding-top:0;padding-left:20px;padding-right:20px}
+.phone.v9-immersive-phone .ue-session-route{margin:0 0 9px;padding-bottom:10px}
+.phone.v9-immersive-phone .ue-session-route li strong{font-size:10px}
+.phone.v9-immersive-phone .ue-session-route li small{font-size:9px}
+.phone.v9-immersive-phone .app-header{background:transparent}
+.immersive-session{position:relative;isolation:isolate;margin-top:2px}
+.phone .immersive-heading{display:flex;align-items:center;gap:9px;margin-top:0;min-height:45px}
+.phone .immersive-heading h1{font-family:var(--font);font-size:17px;font-weight:550;line-height:1.3;letter-spacing:-.3px;margin:0;flex:1}
+.phone .immersive-scene-icon .v9-mark-small{width:31px;height:31px}
+.phone .session-demo{color:var(--muted);font-size:9px;max-width:50px;line-height:1.4;text-align:right}
+.immersive-visual{position:relative;height:330px;margin:0 -20px;isolation:isolate;overflow:hidden}
+.immersive-visual canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.immersive-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:10px;text-align:center;z-index:1}
+.phone .immersive-time>span{font-size:11px;letter-spacing:.2px;color:var(--muted);margin:0 0 9px}
+.phone .immersive-time>strong{font-family:var(--font);font-size:64px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-2px;line-height:1.1;color:var(--text);text-shadow:0 3px 25px var(--bg)}
+.phone .immersive-time>p{font-size:11px;line-height:1.5;max-width:180px;margin:10px 0 0;color:var(--muted);text-wrap:balance}
+.immersive-body{position:relative;padding-bottom:12px}
+.phone .immersive-step-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phone .immersive-step-heading h2{font-size:18px;font-weight:550;letter-spacing:-.4px;margin:0}
+.phone .immersive-step-heading>span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.phone .immersive-guidance .guide-progress{display:flex;gap:5px;margin:11px 0 8px;padding:0;width:100%;list-style:none}
+.phone .immersive-guidance .guide-progress li{height:3px;background:var(--line);border-radius:2px;flex:1;min-height:0;margin:0;padding:0;box-shadow:none;border:0}
+.phone .immersive-guidance .guide-progress li.current{background:var(--accent)}
+.phone .immersive-guidance .guide-progress li>span{display:none}
+.phone .immersive-guidance .guide-voice-status{font-size:11px;color:var(--muted);text-align:left;margin:8px 0 11px;min-height:17px}
+.phone .immersive-guidance .guide-voice-controls{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin:0}
+.phone .immersive-guidance .guide-voice-controls button{min-height:43px;margin:0;padding:9px;font-size:12px}
+.phone .immersive-guidance .guide-voice-controls svg{height:16px;width:16px}
+.phone .immersive-body details{margin:9px 0;border-radius:0;border:0;border-top:1px solid var(--line);padding:10px 0;background:transparent}
+.phone .immersive-body summary{font-size:12px;min-height:24px;color:var(--muted)}
+.phone .immersive-body .text-link{font-size:12px;min-height:40px;margin:0 0 8px;padding:8px 0}
+.phone .immersive-body .spectral-music-switch{margin:10px 0 4px;min-height:51px;border-radius:0;border:0;border-top:1px solid var(--line);padding:12px 0;background:transparent}
+.phone .immersive-body .music-switch-label strong{font-size:12px}
+.phone .immersive-body .music-switch-label small{font-size:10px}
+.phone .immersive-body .music-switch-icon{width:28px;height:28px;background:transparent}
+.phone .immersive-body .music-switch-icon svg{width:20px;height:20px}
+.phone.v9-immersive-phone .session-action-bar{background:var(--bg);border-color:var(--line)}
+.phone.v9-immersive-phone .session-safety-stop{color:var(--muted)}
+.phone.v9-immersive-phone .session-control-buttons button{min-height:50px}
+.phone.v9-immersive-phone .session-control-buttons .primary{background:#c7b4ff;color:#19152b}
+@media(hover:hover){.phone .v9-scene:hover{border-color:var(--accent);background-color:var(--tint)}}
+@media(max-width:360px){.phone .v9-home-intro h1{font-size:31px}.phone .v9-group-heading h2{font-size:14px}.phone .v9-group-heading>span{font-size:9px}.phone .v9-guidance-pair{gap:8px}.phone .v9-guidance-pair .v9-scene{padding:12px 11px}.phone .v9-guidance-pair strong{font-size:13px}.immersive-visual{height:288px}.phone .immersive-time>strong{font-size:58px}}
+@media(prefers-reduced-motion:reduce){.phone .v9-scene{transition:none}.v9-home-field{animation:none!important}.v9-home-field svg{animation:none!important}}
+
+:root[data-lang=zh] .phone .immersive-heading h1{font-size:17px;line-height:1.3;letter-spacing:0}
+:root[data-lang=zh] .phone .v9-home-intro h1{font-size:31px;line-height:1.2;letter-spacing:0}
+/* Keep all five scene entries easy to find on an ordinary phone. */
+.phone .v9-home-intro{min-height:113px;padding-top:6px}
+.phone .v9-home-intro>p{margin-bottom:11px}
+.phone .v9-home-intro h1{font-size:30px}
+.phone .v9-home-intro .v9-home-field{width:140px;right:-31px;top:-14px}
+.phone .home-checkin .awake-option{min-height:64px;padding:9px 7px;gap:5px}
+.phone .home-checkin .awake-option-icon svg{width:21px;height:21px}
+.phone .home-checkin+.awake-response{min-height:18px;margin:6px 0 8px;font-size:10px;line-height:1.5}
+.phone .v9-scenes{gap:12px}
+.phone .v9-scene{padding:10px 14px;min-height:68px}
+.phone .v9-scene .v9-mark{width:48px;height:48px}
+.phone .v9-scene-daily{min-height:64px}
+.phone .v9-scene-daily .v9-mark{width:43px;height:43px}
+.phone .v9-group-heading{margin-bottom:8px}
+.phone .v9-scene-fatigue{min-height:70px}
+.phone .v9-guidance-pair{margin-top:8px}
+.phone .v9-guidance-pair .v9-scene{min-height:113px;padding:10px 13px;gap:4px}
+.phone .v9-guidance-pair .v9-mark{width:50px;height:50px;margin:-5px -3px -3px 0}
+.phone .v9-guidance-pair .v9-scene strong{font-size:13px;max-width:none}
+.phone .v9-guidance-pair .v9-scene small{margin-top:3px;font-size:10px}
+.phone .v9-scene-rest{min-height:68px}
+.v9-rest .immersive-visual{height:420px}
+.v9-fatigue .immersive-visual{height:380px}
+:root[data-lang=zh] .phone .v9-home-intro h1{font-size:28px}
+@media(max-height:760px){.v9-rest .immersive-visual{height:340px}.v9-fatigue .immersive-visual{height:310px}}
+/* Mesmerize direction: a continuous liquid field fills the entire experience. */
+.phone.v9-fluid-phone{isolation:isolate;background:#080c20;color:#f5f3ff;--text:#f5f3ff;--muted:#d1cee8;--line:#c5beef38}
+.phone.v9-fluid-phone[data-theme=light]{background:#eeebf9;--text:#19152e;--muted:#504366;--line:#5d4c853d}
+.fluid-backdrop{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 0% 65%,#49728e,transparent 75%),radial-gradient(ellipse at 100% 25%,#825fa1,#12172f 85%)}
+.fluid-backdrop canvas{display:block;width:100%;height:100%}
+.fluid-backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#060a19ba 0%,#060a1940 26%,#060a190f 40%,#060a1955 58%,#060a19d9 78%,#060a19f0 100%)}
+.v9-fluid-phone[data-theme=light] .fluid-backdrop::after{background:linear-gradient(180deg,#f4f1fbc9,#f4f1fb22 30%,#f4f1fb11 47%,#f4f1fbda 78%,#f4f1fbf5)}
+.phone.v9-fluid-phone>.status,.phone.v9-fluid-phone>.app-header,.phone.v9-fluid-phone>.phone-main{position:relative;z-index:1;background:transparent}
+.phone.v9-fluid-phone .immersive-session{isolation:auto}
+.phone.v9-fluid-phone .immersive-visual{isolation:auto;overflow:visible;height:310px}
+.phone.v9-fluid-phone .v9-rest .immersive-visual{height:400px}
+.phone.v9-fluid-phone .immersive-visual canvas{display:none}
+.phone.v9-fluid-phone .immersive-time>strong{font-size:76px;font-weight:400;letter-spacing:-2px;text-shadow:0 2px 28px #070b2080}
+.phone.v9-fluid-phone .immersive-time>span{font-size:12px;color:var(--text);opacity:.86}
+.phone.v9-fluid-phone .immersive-time>p{color:var(--text);font-size:12px;max-width:215px}
+.phone.v9-fluid-phone .immersive-body{background:transparent}
+.phone.v9-fluid-phone .guide-voice-controls .secondary{background:#10132670;border-color:#d4c9ff55;color:#f5f3ff}
+.phone.v9-fluid-phone .session-action-bar{z-index:3;background:#080c20c9;border-color:#d0c4ff22;backdrop-filter:blur(12px)}
+.phone.v9-fluid-phone .session-control-buttons .secondary{background:#0b102580;color:#f5f3ff;border-color:#d6caff60}
+.phone.v9-fluid-phone .session-safety-stop{background:transparent;color:var(--muted)}
+.phone.v9-fluid-phone[data-theme=light] .session-action-bar{background:#f1edfacc;border-color:#7f69ad26}
+.phone.v9-fluid-phone[data-theme=light] .guide-voice-controls .secondary,.phone.v9-fluid-phone[data-theme=light] .session-control-buttons .secondary{background:#f9f6ffb3;color:var(--text);border-color:#7d62a54d}
+.phone.v9-fluid-phone[data-theme=light] .immersive-time>strong{text-shadow:0 2px 24px #f4f0fa}
+@media(max-width:360px){.phone.v9-fluid-phone .immersive-time>strong{font-size:65px}.phone.v9-fluid-phone .immersive-visual{height:280px}}
+@media(max-height:760px){.phone.v9-fluid-phone .v9-rest .immersive-visual{height:340px}}
+.fluid-backdrop:not([data-engine=webgl])::before{content:'';position:absolute;inset:-22%;background:radial-gradient(ellipse at 25% 30%,#7e69c8,transparent 55%),radial-gradient(ellipse at 70% 60%,#478caa,transparent 60%),radial-gradient(ellipse at 10% 90%,#a26eaa,transparent 65%);animation:fluid-fallback-drift 22s ease-in-out infinite alternate}
+.v9-rest .fluid-backdrop{background-color:#302044}
+.fluid-paused .fluid-backdrop::before{animation-play-state:paused}
+@keyframes fluid-fallback-drift{from{transform:translate(-4%,-3%) rotate(-10deg) scale(1)}to{transform:translate(5%,4%) rotate(15deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.fluid-backdrop::before{animation:none!important}}
+.phone.v9-fluid-phone[data-theme=light]{color:var(--text)}
+.fluid-backdrop canvas{position:absolute;inset:0}
+.phone[data-fluid-kind=meditation] .fluid-backdrop{background:#060a1d url('assets/meditation-blue-violet-depth-20261206.png') center/cover no-repeat}
+.phone[data-fluid-kind=meditation] .fluid-backdrop:not([data-engine=webgl])::before{background:inherit}
+.phone[data-fluid-kind=meditation][data-theme=light] .fluid-backdrop{background:#eeeafa}
+/* Brain.fm-inspired scene vignettes: labels first, a clear illustrated action. */
+.v9-illustration{display:inline-block;width:70px;height:70px;flex:none;pointer-events:none}
+.v9-illustration img{display:block;width:100%;height:100%;object-fit:contain}
+.phone .v9-guidance-pair{grid-template-columns:1fr;gap:8px;margin-top:8px}
+.phone .v9-guidance-pair .v9-scene{min-height:70px;height:70px;padding:11px 15px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0}
+.phone .v9-guidance-pair .v9-scene-copy{padding-right:96px;max-width:100%}
+.phone .v9-guidance-pair .v9-scene strong{font-size:14px;font-weight:600}
+.phone .v9-guidance-pair .v9-scene small{margin-top:4px;font-size:10px}
+.phone .v9-guidance-pair .v9-illustration{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:93px;width:106px}
+.phone .v9-scene-focus{background:radial-gradient(ellipse at 85% 50%,#6a98ec24,transparent 65%),var(--surface)}
+.phone .v9-scene-meditation{background:radial-gradient(ellipse at 85% 50%,#aa80eb2b,transparent 65%),var(--surface)}
+.phone .v9-compact-plan{margin:18px 0 22px}
+.phone .v9-compact-plan .recommend-title{margin-bottom:10px;align-items:center}
+.phone .v9-compact-plan .recommend-title h2{font-size:17px;margin:0}
+.v9-plan-options{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.v9-plan-option{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.v9-plan-option>.v9-illustration{width:64px;height:64px}
+.v9-plan-copy{flex:1;min-width:0}
+.phone .v9-plan-copy h3{font-size:14px;font-weight:550;margin:0 0 8px;line-height:1.3}
+.v9-plan-copy dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v9-plan-copy dl>div{min-width:0}
+.v9-plan-copy dt{font-size:10px;color:var(--muted);line-height:1.3}
+.v9-plan-copy dd{font-size:19px;line-height:1.2;color:var(--text);margin:3px 0 0;font-variant-numeric:tabular-nums}
+.v9-plan-copy dd small{font-size:10px;color:var(--muted)}
+.phone .v9-compact-plan .spectral-music-switch{margin:6px 0;padding:10px 0;background:transparent;border:0;border-radius:0;min-height:48px}
+.phone .v9-compact-plan details{border:0;border-radius:0;background:transparent;padding:3px 0;margin:4px 0 0}
+.phone .v9-compact-plan details summary{font-size:11px;color:var(--muted);min-height:26px}
+.phone .v9-plan-action-bar{padding-top:13px;padding-bottom:24px}
+.phone .v9-plan-action-bar>.primary{width:100%;margin:0;min-height:50px}
+.phone .v9-player-action-bar{padding-top:11px;padding-bottom:18px}
+.v9-player-controls{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:16px}
+.phone .v9-player-pause{width:62px;height:62px;min-width:62px;min-height:62px;padding:0;display:grid;place-items:center;border-radius:50%;background:#d4c5ff;color:#201934;border:0;transition:transform .15s,background-color .15s}
+.phone .v9-player-pause svg{width:26px;height:26px;stroke-width:2}
+.phone .v9-player-pause:active{transform:scale(.96)}
+.v9-player-side{display:flex;justify-content:center}
+.phone .v9-player-music,.phone .v9-player-end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;color:var(--text);padding:5px;min-width:58px;min-height:52px;justify-self:center;border:0}
+.phone .v9-player-music[aria-pressed=true]{color:var(--accent)}
+.phone .v9-player-music[aria-pressed=false]{color:var(--muted)}
+.phone .v9-player-controls small{font-size:10px;line-height:1.3}
+.phone .v9-player-controls .v9-player-end svg{width:20px;height:20px}
+.phone .v9-player-action-bar .session-safety-stop{min-height:30px;font-size:10px;margin-top:7px;padding:4px}
+@media(max-width:360px){.phone .v9-guidance-pair .v9-scene strong{font-size:13px}.phone .v9-guidance-pair .v9-illustration{width:94px;height:87px;right:3px}.phone .v9-guidance-pair .v9-scene-copy{padding-right:80px}.v9-plan-option{gap:9px}.v9-plan-option>.v9-illustration{width:54px;height:54px}.phone .v9-plan-copy h3{font-size:13px}.v9-plan-copy dt{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.phone .v9-player-pause{transition:none}}
+
+/* Pausing the session freezes its clock, while the meditation ambience continues. */
+.phone[data-fluid-kind=meditation].fluid-paused .fluid-backdrop::before{animation-play-state:running}
+/* One geometric icon family: same palette, size, stroke and quiet tinted base. */
+.phone{--symbol-blue:#9ecfff}
+.phone[data-theme=light]{--symbol-blue:#477bb9}
+.phone .v9-mark{color:var(--accent)}
+.phone .v9-mark svg{filter:none;stroke-width:2}
+.v9-mark .symbol-wash{fill:var(--tint);stroke:none}
+.v9-mark .symbol-secondary{stroke:var(--symbol-blue)}
+.v9-mark .symbol-core{fill:var(--symbol-blue);stroke:none}
+.phone .v9-scenes .v9-scene{height:70px;min-height:70px;padding:10px 14px}
+.phone .v9-scenes .v9-mark{width:50px;height:50px}
+.phone .v9-guidance-pair .v9-mark{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:50px;height:50px;margin:0}
+.phone .v9-guidance-pair .v9-scene-copy{padding-right:66px}
+.v9-plan-option>.v9-mark{width:54px;height:54px;flex:none}
+/* Scene vignettes share one illustrated visual language, with distinct poses. */
+.phone .v9-scenes .v9-scene{position:relative;padding-right:122px}
+.scene-vignette{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:118px;height:96px;pointer-events:none}
+.scene-vignette img{display:block;width:100%;height:100%;object-fit:contain}
+.phone .v9-guidance-pair .v9-scene-copy{padding-right:0}
+.phone .v9-scene-fatigue,.phone .v9-scene-focus,.phone .v9-scene-meditation,.phone .v9-scene-rest{background:radial-gradient(ellipse at 91% 60%,#8b70d02b,transparent 65%),var(--surface)}
+.phone[data-meditation-visual=tunnel] .fluid-backdrop{background:#060812}
+.phone[data-meditation-visual=tunnel][data-theme=light] .fluid-backdrop{background:#efedf8}
+@media(max-width:360px){.phone .v9-scenes .v9-scene{padding-right:106px}.scene-vignette{width:104px;height:91px;right:0}}
+.phone .v9-scenes .v9-scene-daily{padding-right:14px}
+.phone[data-meditation-visual=tunnel] .fluid-backdrop::after{background:linear-gradient(180deg,#060a19b0,#060a1926 30%,#060a1915 58%,#060a1980 78%,#060a19eb)}
+.phone[data-meditation-visual=tunnel][data-theme=light] .fluid-backdrop::after{background:linear-gradient(180deg,#f4f1fbc9,#f4f1fb22 30%,#f4f1fb22 60%,#f4f1fbd9 90%)}

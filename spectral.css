@@ -1,4 +1,4 @@
-/* V8 · Spectral / contrast, optics and generous type. All graphics are original CSS/SVG. */
+/* V9 · Immersive / contrast, optics and generous type. All graphics are original CSS/SVG. */
 .phone{--font:-apple-system,BlinkMacSystemFont,'Avenir Next','PingFang SC',Arial,sans-serif;--control-radius:14px;--panel-radius:20px;--row-radius:12px;font-family:var(--font)}
 .phone[data-theme=dark]{--bg:#080b14;--text:#f4f4ff;--muted:#a6afc5;--accent:#b9a3ff;--button:#a892ff;--button-end:#c7b4ff;--surface:#131725;--surface2:#1c2135;--surface-solid:#191d2c;--tint:#28213f;--line:#49517080;--shadow:#02040b;--hot:#ff8eac;background:radial-gradient(ellipse at 100% 0%,#241b42 0%,transparent 42%),linear-gradient(155deg,#080b14,#0e1322 85%);color:var(--text)}
 .phone[data-theme=light]{--bg:#f4f4fb;--text:#15182a;--muted:#585d76;--accent:#6241bf;--button:#684cd0;--button-end:#8467e7;--surface:#ffffffbc;--surface2:#e7e3f7;--surface-solid:#fff;--tint:#e8e2fc;--line:#c8c7dc;--hot:#ac3658;background:radial-gradient(ellipse at 100% 0%,#e2d9fa,transparent 48%),#f4f4fb;color:var(--text)}

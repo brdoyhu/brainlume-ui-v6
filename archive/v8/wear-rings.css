@@ -1,0 +1,60 @@
+.wear-ring-card{padding:15px 14px 16px;border:1px solid var(--line);background:var(--surface);border-radius:var(--panel-radius,16px)}
+.phone .wear-ring-card .section-head{margin:0;align-items:center;gap:12px}
+.phone .wear-ring-card h2{font-size:15px;margin:0}
+.phone .wear-ring-card .section-head>small{font-size:10px;color:var(--muted)}
+.wear-ring-visual{position:relative;width:100%;max-width:250px;aspect-ratio:1;margin:4px auto 0;border-radius:50%;background:radial-gradient(circle,#10152b 0,#10152b 48%,#11162b80 65%,transparent 72%)}
+.wear-ring-visual video{display:block;width:100%;height:100%;object-fit:contain;-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 65%,#000 73% 90%,transparent 98%);mask-image:radial-gradient(circle closest-side,transparent 0 65%,#000 73% 90%,transparent 98%)}
+.wear-ring-center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#d8ceff}
+.phone .wear-ring-center svg{width:32px;height:32px;stroke-width:1.2}
+.wear-contact-statuses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:5px}
+.wear-contact{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0;padding:9px 3px;border:1px solid var(--line);border-radius:10px}
+.wear-contact strong{font-size:12px;font-weight:550}
+.wear-contact>span{display:flex;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.5;color:var(--muted)}
+.phone .wear-contact svg{width:12px;height:12px;color:var(--accent)}
+.wear-contact.needs-adjustment{border-color:#dfb77899;background:#c7963912}
+.wear-contact.needs-adjustment>span,.phone .wear-contact.needs-adjustment svg{color:#deb985}
+.phone[data-theme=light] .wear-contact.needs-adjustment>span,.phone[data-theme=light] .wear-contact.needs-adjustment svg{color:#86601e}
+.wear-contact.offline{border-style:dashed}
+.phone .wear-signals{margin-bottom:16px}
+@media(max-width:360px){.wear-ring-card{padding:13px 10px}.wear-contact-statuses{gap:5px}.wear-contact>span{font-size:9px}.wear-ring-visual{max-width:230px}}
+.phone[data-theme=dark] .wear-ring-visual{background:none}
+.phone[data-theme=dark] .wear-ring-visual video{mix-blend-mode:screen}
+.phone[data-theme=light] .wear-ring-visual{background:#10152b;box-shadow:inset 0 0 0 1px #635b8a55}
+
+/* Contact progression: checking, confirmed, and adjustment are distinct states. */
+.phone .wear-ring-card{--fit-success:#91e6c3;--fit-success-fill:#183c36;--fit-success-line:#5bc99c;--fit-warning:#f2c283}
+.phone[data-theme=light] .wear-ring-card{--fit-success:#17684d;--fit-success-fill:#e0f5ea;--fit-success-line:#369470;--fit-warning:#8c5516}
+.phone .wear-ring-center{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:35px;color:var(--text)}
+.phone .wear-ring-center strong{font-family:inherit;font-size:15px;font-weight:600;text-align:center;line-height:1.4}
+.phone .wear-ring-center small{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.phone .fit-status-symbol{display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--line);border-radius:50%;background:var(--surface)}
+.phone .fit-state-ready .fit-status-symbol{background:var(--fit-success-fill);border-color:var(--fit-success-line);color:var(--fit-success);box-shadow:0 0 28px #61d3a52b}
+.phone .fit-state-ready .wear-ring-center strong{color:var(--fit-success)}
+.phone .wear-contact{gap:6px;padding:12px 3px 10px;min-height:101px;background:var(--surface)}
+.phone .wear-contact strong{font-size:14px}
+.phone .wear-contact>span{font-size:10px;line-height:1.4}
+.phone .wear-contact .fit-contact-symbol{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#a6acc21a;border:1px solid var(--line)}
+.phone .wear-contact .fit-contact-symbol svg{width:17px;height:17px;color:inherit;stroke-width:2}
+.phone .wear-contact.ready{background:var(--fit-success-fill);border-color:var(--fit-success-line)}
+.phone .wear-contact.ready>span{color:var(--fit-success)}
+.phone .wear-contact.ready .fit-contact-symbol{border-color:var(--fit-success-line);background:#68d6a520}
+.phone .wear-contact.checking{border-color:var(--accent);background:#ad8bff13}
+.phone .wear-contact.checking>span{color:var(--accent)}
+.phone .wear-contact.waiting{border-style:dashed}
+.phone .wear-contact.needs-adjustment>span{color:var(--fit-warning)}
+.phone .fit-state-needs-adjustment .fit-status-symbol{color:var(--fit-warning);border-color:var(--fit-warning)}
+.phone .fit-check-summary{display:flex;align-items:center;gap:7px;font-size:11px;line-height:1.5;padding:12px 0 0;margin:12px 0 0;border-top:1px solid var(--line);color:var(--muted)}
+.phone .fit-check-summary svg{width:16px;height:16px;flex-shrink:0}
+.phone .fit-check-summary strong{margin-left:auto;font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+.phone .fit-state-ready .fit-check-summary{color:var(--fit-success)}
+.phone .fit-state-needs-adjustment .fit-check-summary{color:var(--fit-warning)}
+.phone .fit-spinner{display:block;width:17px;height:17px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:fit-contact-spin 1s linear infinite}
+.phone .fit-status-symbol .fit-spinner{width:25px;height:25px;color:var(--accent)}
+.phone .wear-action-bar.fit-all-ready .session-control-status{color:#91e6c3}
+.phone[data-theme=light] .wear-action-bar.fit-all-ready .session-control-status{color:#17684d}
+.phone .wear-action-bar button:disabled{opacity:.42;cursor:wait;box-shadow:none}
+@keyframes fit-contact-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.phone .fit-spinner{animation:none;border-style:dotted}}
+/* The ring keeps its dark canvas in both themes. */
+.phone[data-theme=light] .wear-ring-center{--fit-success:#91e6c3;--fit-success-fill:#183c36;--fit-success-line:#5bc99c;--fit-warning:#f2c283;--accent:#b9a3ff;color:#f2f3ff}
+.phone[data-theme=light] .wear-ring-center small{color:#b8bad0}
