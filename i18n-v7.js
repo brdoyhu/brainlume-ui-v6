@@ -109,7 +109,7 @@ const zh={
 
 "Good contact":"接触正常",
 "Headset contact check":"设备接触检查","Headset contacts":"佩戴接触检查","Simulated status":"状态演示","Pause animation":"暂停动画","Resume animation":"继续动画",
-"This period · 3 seconds":"本段 · 3 秒","Four 3-second periods":"四段各 3 秒","Period 3 of 4. Keep your eyes closed.":"第 3 段，共 4 段。请继续保持闭眼。","3 seconds. You can finish at any time.":"3 秒，可随时结束。","3 seconds":"3 秒","12 s":"12 秒","3 s":"3 秒",
+"This period · 5 seconds":"本段 · 5 秒","Four 5-second periods":"四段各 5 秒","Period 3 of 4. Keep your eyes closed.":"第 3 段，共 4 段。请继续保持闭眼。","5 seconds. You can finish at any time.":"5 秒，可随时结束。","5 seconds":"5 秒","20 s":"20 秒","5 s":"5 秒",
 "Focus guidance":"专注引导",
 "Meditation guidance":"冥想引导",
 "Change guidance goal":"更换引导目标",

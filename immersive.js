@@ -8,7 +8,7 @@ const copy={
  'Light settings':'光照参数','Voice guidance':'语音引导','Session details':'本次体验详情',
  'A quiet moment.':'片刻安静。','Prepare your next step.':'为下一步做好准备。',
  'Come back to the present.':'回到当下。','Take a little space.':'留一点呼吸的空间。',
- 'Music on':'音乐已开启','Music off':'音乐已关闭','End':'结束','Plan controls':'方案操作',
+ 'Music on':'音乐已开启','Music off':'音乐已关闭','End':'结束','Plan controls':'方案操作','About this plan':'关于本次方案',
  'Light session visuals':'光照体验动态视觉','EEG + light + EEG':'脑电前测＋光照＋后测'
 };
 Object.assign(window.BLI18n.dictionary,copy);
@@ -59,7 +59,7 @@ function immersiveSession(personal=false){
  const headlines={fatigue:'A moment for yourself.',focus:'Prepare your next step.',meditation:'Come back to the present.',rest:'Take a little space.'};
  return `<section class="immersive-session v9-${kind}" data-immersive-kind="${kind}">
  <div class="immersive-heading"><span class="immersive-scene-icon">${sceneMark(kind,true)}</span><h1>${title}</h1><span class="session-demo">Session preview</span></div>
- <div class="immersive-visual"><canvas data-light-field="${kind}" aria-hidden="true"></canvas><div class="immersive-time"><span>${R.paused?'Session paused':'Remaining'}</span><strong id="${personal?'personal-clock':'light-clock'}">${personal?(shortTiming?clock(Math.max(0,3-R.elapsed)):'—'):clock(Math.max(0,lightSeconds()-R.elapsed))}</strong><p>${R.paused?'Paused':headlines[kind]||headlines.rest}</p></div></div>
+ <div class="immersive-visual"><canvas data-light-field="${kind}" aria-hidden="true"></canvas><div class="immersive-time"><span>${R.paused?'Session paused':'Remaining'}</span><strong id="${personal?'personal-clock':'light-clock'}">${personal?(shortTiming?clock(Math.max(0,testStepSeconds-R.elapsed)):'—'):clock(Math.max(0,lightSeconds()-R.elapsed))}</strong><p>${R.paused?'Paused':headlines[kind]||headlines.rest}</p></div></div>
  <div class="immersive-body">${guided?`<section class="immersive-guidance"><div class="immersive-step-heading"><h2>${guidanceConfig[R.scene].steps[part][0]}</h2><span>${part+1} / 3</span></div><ol class="guide-progress" aria-label="Guidance steps">${guidanceConfig[R.scene].steps.map((p,i)=>`<li class="${i===part?'current':''}" ${i===part?'aria-current="step"':''}><span>${i<part?icon('check'):i+1}</span></li>`).join('')}</ol><p class="guide-voice-status" role="status">${({playing:'Voice playing',paused:'Voice paused',ended:'Voice segment complete',error:'Voice unavailable',unavailable:'Voice unavailable'})[R.guideVoice]||'Ready to listen'}</p><div class="guide-voice-controls">${button(`${icon(R.guideVoice==='playing'?'pause':'play')}<span>${R.guideVoice==='playing'?'Pause voice':R.guideVoice==='paused'?'Resume voice':'Play voice'}</span>`,'guide-voice','toggle','secondary',R.paused?'disabled':'')}${button(`${icon('replay')}<span>Replay</span>`,'guide-voice','replay','secondary',R.paused?'disabled':'')}</div>${R.guideVoiceError?'<p role="alert">Voice could not play. Use the transcript or try again.</p>':''}${disclosure('View voice transcript',`<p>${guidanceConfig[R.scene].steps[part][1]}</p>`)}${button(part<2?'Next guidance segment':'Finish guidance & start after check',part<2?'guide-next':'guide-finish','','text-link',R.paused?'disabled':'')}</section>`:''}
  ${disclosure('Light settings',lightFields()+row('Temperature','Monitoring · Demo')+row('Driver current','Normal · Demo')+'<p>Audio and light output are not connected in this preview.</p>')}
  </div></section>`;
@@ -124,8 +124,29 @@ function loop(now){
  previous=now;frame=requestAnimationFrame(loop);
 }
 const oldRender=render;
+let modalReturnFocus=null;
+function focusKey(el){return el?.closest('[data-a]')?{a:el.closest('[data-a]').dataset.a,v:el.closest('[data-a]').dataset.v}:null;}
+function restoreControl(key){
+ if(!key)return;
+ const items=[...document.querySelectorAll('.phone [data-a]')];
+ const target=items.find(el=>el.dataset.a===key.a&&el.dataset.v===key.v)||items.find(el=>el.dataset.a===key.a);
+ if(target&&!target.disabled)target.focus({preventScroll:true});
+}
 render=function(preserve=false){
- oldRender(preserve);const phone=document.querySelector('.phone'),session=['light','personal-session'].includes(R.screen);
+ const previousPhone=document.querySelector('.phone'),previousScreen=previousPhone?.dataset.screen;
+ const active=document.activeElement,hadFocus=previousPhone?.contains(active),key=focusKey(active);
+ const hadModal=!!previousPhone?.querySelector('.modal');
+ const expanded=previousScreen===R.screen?[...previousPhone?.querySelectorAll('details[open]')||[]].map(el=>el.querySelector('summary')?.textContent.trim()):[];
+ if(R.modal&&!hadModal)modalReturnFocus=key;
+ oldRender(preserve);
+ for(const el of document.querySelectorAll('.phone details'))if(expanded.includes(el.querySelector('summary')?.textContent.trim()))el.open=true;
+ if(R.modal){
+  for(const el of document.querySelectorAll('.phone>.app-header,.phone>.phone-main,.phone>.app-nav,.phone>.session-action-bar'))el.inert=true;
+ }else if(hadModal){restoreControl(modalReturnFocus);modalReturnFocus=null;}
+ else if(hadFocus&&previousScreen!==R.screen){
+  const target=document.querySelector('.phone-main h1')||document.querySelector('.phone-main');
+  target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true});
+ }else if(hadFocus)restoreControl(key);const phone=document.querySelector('.phone'),session=['light','personal-session'].includes(R.screen);
  const kind=session?(R.lightOnly||R.scene==='daily'?'rest':R.scene):'';
  phone?.classList.toggle('v9-immersive-phone',session);
  phone?.classList.toggle('v9-fluid-phone',['rest','meditation'].includes(kind));

@@ -210,3 +210,58 @@
 .phone .v9-scenes .v9-scene-daily{padding-right:14px}
 .phone[data-meditation-visual=tunnel] .fluid-backdrop::after{background:linear-gradient(180deg,#060a19b0,#060a1926 30%,#060a1915 58%,#060a1980 78%,#060a19eb)}
 .phone[data-meditation-visual=tunnel][data-theme=light] .fluid-backdrop::after{background:linear-gradient(180deg,#f4f1fbc9,#f4f1fb22 30%,#f4f1fb22 60%,#f4f1fbd9 90%)}
+
+/* Apple HIG refinement: readable content, comfortable controls, quiet brand identity. */
+.phone{--tap-size:44px;--body-size:.9375rem;--caption-size:.75rem;--focus-ring:var(--accent)}
+.phone .device-pill{min-width:var(--tap-size);min-height:var(--tap-size);flex-shrink:0;justify-content:center}
+.phone .mobile-language,.phone .icon-button{min-width:var(--tap-size);min-height:var(--tap-size)}
+.phone .app-header{gap:8px}
+.phone .home-checkin .awake-option-label{white-space:normal;font-size:.8125rem;line-height:1.35;overflow-wrap:anywhere}
+.phone .home-checkin .awake-option{min-height:68px;height:auto}
+.phone .home-checkin+.awake-response{font-size:var(--caption-size);line-height:1.5;min-height:18px}
+.phone .v9-scenes .v9-scene{height:auto;min-height:70px}
+.phone .v9-scenes .v9-scene strong{font-size:.9375rem;max-width:none;overflow-wrap:anywhere}
+.phone .v9-scenes .v9-scene small{font-size:.75rem}
+.phone .v9-group-heading{flex-wrap:wrap;row-gap:3px}
+.phone .v9-group-heading>span{font-size:.6875rem}
+.phone .v9-plan-copy h3{font-size:.9375rem}
+.phone .v9-plan-copy dt,.phone .v9-plan-copy dd small{font-size:var(--caption-size)}
+.phone .v9-plan-copy dd{font-size:1.375rem;font-weight:550}
+.phone details>summary,.phone .v9-compact-plan details>summary,.phone .immersive-body details>summary{min-height:var(--tap-size);font-size:.8125rem;line-height:1.45;gap:12px}
+.phone .v9-compact-plan details>summary{color:var(--text)}
+.phone .immersive-guidance .guide-voice-controls button,.phone .immersive-body .text-link{min-height:var(--tap-size)}
+.phone .v9-player-action-bar .session-safety-stop{min-height:var(--tap-size);font-size:.75rem;padding:10px 6px;margin-top:8px}
+.phone .v9-player-controls small{font-size:.75rem}
+.phone .session-control-buttons button{white-space:normal;line-height:1.35}
+.phone .report-metric-grid h2,.phone .report-metric-grid p,.phone .report-quality-overview>div:last-child>span{font-size:.75rem}
+.phone .report-metric-number{font-size:2.375rem;letter-spacing:-.04em}
+.phone .report-metric-grid{align-items:stretch}
+.phone .data-row{flex-wrap:wrap}
+.phone .immersive-time>span,.phone .immersive-time>p,.phone .guide-voice-status{font-size:.8125rem}
+.phone .session-demo{font-size:.6875rem}
+.phone .ue-session-route li small{font-size:.6875rem}
+.phone :is(button,a,input,select,summary):focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+.phone .phone-main:focus,.phone h1[tabindex]:focus{outline:none}
+.phone .fatigue-choice:has(input:focus-visible){outline:3px solid var(--focus-ring);outline-offset:3px}
+.phone .app-nav button.selected{background:var(--tint);border-radius:12px;font-weight:600}
+.phone .app-nav button{min-width:44px;min-height:48px}
+.phone .phone-main{scroll-padding-block:16px;overflow-wrap:break-word}
+.phone .session-action-bar{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+@media(max-width:650px){.phone .app-nav{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+@media(prefers-contrast:more){
+ .phone[data-theme=dark]{--muted:#d5d9e7;--line:#858da7;--surface:#151a2b}
+ .phone[data-theme=light]{--muted:#3e4359;--line:#74788d;--surface:#fff}
+ .phone .v9-scene,.phone .report-panel{background:var(--surface)}
+}
+@media(prefers-reduced-transparency:reduce){
+ .phone.v9-fluid-phone .session-action-bar,.phone .app-nav,.phone .modal{background:var(--surface-solid);backdrop-filter:none}
+ .phone.v9-fluid-phone .immersive-time{background:var(--bg);border-radius:24px;margin:48px 35px}
+}
+@media(prefers-reduced-motion:reduce){
+ .phone *,.phone *::before,.phone *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.phone[data-screen] .phone-main details>summary{min-height:44px;font-size:.8125rem}
+.phone .report-eye-tabs button{min-height:44px;font-size:.8125rem}
+
+.phone[data-theme=light] .primary{background:linear-gradient(110deg,#5941b5,#795ad0);color:#fff}
