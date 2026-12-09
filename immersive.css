@@ -265,3 +265,10 @@
 .phone .report-eye-tabs button{min-height:44px;font-size:.8125rem}
 
 .phone[data-theme=light] .primary{background:linear-gradient(110deg,#5941b5,#795ad0);color:#fff}
+
+/* The logo/header scrolls naturally with the content, above pinned bottom actions. */
+.phone .phone-main{--content-inset:22px;padding-top:0}
+.phone .phone-main>.app-header{position:relative;top:auto;flex-shrink:0;margin:0 calc(-1 * var(--content-inset)) 15px;padding-inline:var(--content-inset);width:auto}
+.phone.v9-immersive-phone .phone-main{--content-inset:20px}
+.phone.v9-immersive-phone .phone-main>.app-header{margin-bottom:0}
+@media(max-width:360px){.phone .phone-main{--content-inset:18px}.phone.v9-immersive-phone .phone-main{--content-inset:20px}}

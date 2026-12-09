@@ -135,10 +135,15 @@ function restoreControl(key){
 render=function(preserve=false){
  const previousPhone=document.querySelector('.phone'),previousScreen=previousPhone?.dataset.screen;
  const active=document.activeElement,hadFocus=previousPhone?.contains(active),key=focusKey(active);
+ const previousScroll=previousPhone?.querySelector('.phone-main')?.scrollTop||0;
  const hadModal=!!previousPhone?.querySelector('.modal');
  const expanded=previousScreen===R.screen?[...previousPhone?.querySelectorAll('details[open]')||[]].map(el=>el.querySelector('summary')?.textContent.trim()):[];
  if(R.modal&&!hadModal)modalReturnFocus=key;
  oldRender(preserve);
+ // Header and content share one scroll surface; the action bar remains outside it.
+ const scrollSurface=document.querySelector('.phone-main');
+ const header=document.querySelector('.phone>.app-header');
+ if(scrollSurface&&header){scrollSurface.prepend(header);if(preserve)scrollSurface.scrollTop=previousScroll;}
  for(const el of document.querySelectorAll('.phone details'))if(expanded.includes(el.querySelector('summary')?.textContent.trim()))el.open=true;
  if(R.modal){
   for(const el of document.querySelectorAll('.phone>.app-header,.phone>.phone-main,.phone>.app-nav,.phone>.session-action-bar'))el.inert=true;
