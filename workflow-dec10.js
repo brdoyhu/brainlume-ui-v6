@@ -61,7 +61,7 @@ sessionRoute=function(){
 };
 quietMeasurement=function(){
  const part=Math.min(3,Math.floor(R.elapsed/periodSeconds)),open=part===0||part===3;
- return `${chips()}<section class="measurement-calm review-collection" aria-label="Collection guidance"><div class="measurement-eye" aria-hidden="true">${icon(open?'eye':'eyeClosed')}</div><h1>${open?'Eyes open':'Eyes closed'}</h1><p>${open?'Rest your gaze ahead.':'Stay comfortable. Let your eyes rest.'}</p><div class="calm-time"><strong id="period-clock">${clock(Math.max(0,periodSeconds-R.elapsed%periodSeconds))}</strong></div><progress id="review-period-progress" max="60" value="${R.elapsed%periodSeconds}" aria-label="Collection progress"></progress><span>${R.paused?'Paused':'Collecting'}</span></section><div class="measurement-quality" role="status">${icon(fitReady()?'check':'info')}<span>${R.paused?'Paused':!R.connected?'Headset disconnected':R.contact==='bad'?'Adjust headset contact':'3 contacts ready'}</span></div>`;
+ return `${chips()}<section class="measurement-calm review-collection" aria-label="Collection guidance"><div class="measurement-eye" aria-hidden="true">${icon(open?'eye':'eyeClosed')}</div><h1>${open?'Eyes open':'Eyes closed'}</h1><p>${open?'Rest your gaze ahead.':'Stay comfortable. Let your eyes rest.'}</p><div class="calm-time"><strong id="period-clock">${clock(Math.max(0,periodSeconds-R.elapsed%periodSeconds))}</strong></div><progress id="review-period-progress" max="${periodSeconds}" value="${R.elapsed%periodSeconds}" aria-label="Collection progress"></progress><span>${R.paused?'Paused':'Collecting'}</span></section><div class="measurement-quality" role="status">${icon(fitReady()?'check':'info')}<span>${R.paused?'Paused':!R.connected?'Headset disconnected':R.contact==='bad'?'Adjust headset contact':'3 contacts ready'}</span></div>`;
 };
 const tickBase=tick;
 tick=function(){tickBase();if(R.screen==='measure'){const el=document.getElementById('period-clock');if(el)el.textContent=clock(Math.max(0,periodSeconds-R.elapsed%periodSeconds));const p=document.getElementById('review-period-progress');if(p)p.value=R.elapsed%periodSeconds;}};
@@ -83,7 +83,7 @@ function readyForLight(){return R.full&&!R.lightOnly&&R.scene!=='daily'&&R.phase
 recommendations=function(){
  if(!readyForLight())return '';
  const card=(kind,title,fields)=>`<article class="review-plan-card">${icon(kind)}<h3>${title}</h3><dl>${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></article>`;
- return `<section class="review-plan" aria-label="Music & light"><div class="review-plan-grid">${card('sound','Personalized music',[['Track','—'],['Rhythm','— <small>Hz</small>']])}${card('sun','Personalized light',[['Wavelength','810 <small>nm</small>'],['Pulse frequency','— <small>Hz</small>']])}</div>${musicSwitch()}<p class="review-music-duration">${icon('clock')}<span>Music duration</span><strong>${slug().light} <span>min</span></strong></p></section>`;
+ return `<section class="review-plan" aria-label="Music & light"><div class="review-plan-grid">${card('sound','Personalized music',[['Track','—'],['Rhythm','— <small>Hz</small>']])}${card('sun','Personalized light',[['Wavelength','810 <small>nm</small>'],['Pulse frequency','— <small>Hz</small>']])}</div>${musicSwitch()}<p class="review-music-duration">${icon('clock')}<span>Music duration</span><strong>${shortTiming?testStepSeconds:slug().light} <span>${shortTiming?'s':'min'}</span></strong></p></section>`;
 };
 function checkin(){
  if(R.scene!=='fatigue'||!usableBands())return '';
@@ -111,8 +111,19 @@ main=function(){
  if(R.screen==='wear')return `<h1>${R.phase==='after'?'Ready for the after check.':'Check your fit.'}</h1><p class="review-fit-hint">${R.lightOnly?'No EEG is collected.':'Keep hair clear of all three contacts.'}</p>${R.lightOnly?portrait():wearContacts()}${sleepView()}`;
  if(['result','personal-plan','self'].includes(R.screen))return resultPage(R.phase==='after');
  if(R.screen==='complete'&&!R.lightOnly)return resultPage(true);
+ if(R.screen==='complete'&&R.lightOnly&&shortTiming){const html=originalMain();return html.replace(R.rest+' min',testStepSeconds+' s');}
  if(R.screen==='invalid')return `<section class="review-unusable"><span class="state-symbol">${icon('info')}</span><h1>Recording interrupted</h1><p>Adjust the contacts, then repeat this check.</p><p>Your earlier stages are kept.</p>${R.phase==='after'?'<p>Restart this stage only. Light will not repeat.</p>':''}</section>`;
  let html=originalMain();
+ if(shortTiming&&['plan','focus','meditation','best','restplan'].includes(R.screen)){
+  const temp=document.createElement('template');temp.innerHTML=html;
+  const dial=temp.content.querySelector('.duration-core');
+  if(dial){dial.querySelector('strong').textContent=R.full?String(checkSeconds*2+testStepSeconds):String(checkSeconds);dial.querySelector('span').textContent='s';}
+  for(const el of temp.content.querySelectorAll('.duration-side')){const n=el.querySelector('strong');if(!n)continue;if(el.classList.contains('duration-side-eeg'))n.innerHTML=(R.full?checkSeconds*2:checkSeconds)+'<small> s</small>';else if(R.full)n.innerHTML=testStepSeconds+'<small> s</small>';}
+  const steps=temp.content.querySelectorAll('.ue-plan-steps strong');for(const el of steps)el.textContent=el.textContent.replace(/\(\d+ min\)/g,el.textContent.includes('light')?'(6 s)':'(24 s)');
+  const restChoices=temp.content.querySelector('.rest-durations');if(restChoices)restChoices.innerHTML='<button class="selected" data-a="rest-duration" data-v="10" aria-pressed="true">'+testStepSeconds+' s</button>';
+  for(const d of temp.content.querySelectorAll('details'))if(d.textContent.includes('60 seconds'))d.remove();
+  html=temp.innerHTML;
+ }
  if(R.screen==='light'){
   const temp=document.createElement('template');temp.innerHTML=html;
   temp.content.querySelector('.session-demo')?.remove();
