@@ -1,0 +1,82 @@
+/* Same blue-violet visual language; simpler preparation and recording hierarchy. */
+.review-home-group>h2{margin:0 0 10px}
+.phone .v9-scenes{gap:24px}
+.phone .review-group-rest{margin-top:0}
+.phone .review-stage-strip{display:flex;gap:10px;padding:0;margin:5px 0 20px;list-style:none}
+.review-stage-strip li{flex:1;min-width:0;color:var(--muted);font-size:12px;line-height:1.4}
+.review-stage-strip i{display:block;height:3px;background:var(--line);margin-bottom:8px;border-radius:5px}
+.review-stage-strip .current{color:var(--text);font-weight:600}
+.review-stage-strip .current i,.review-stage-strip .done i{background:var(--accent)}
+.phone .review-wear-photo{width:100%;height:auto;aspect-ratio:1.8;object-fit:cover;border-radius:18px;display:block}
+.phone .review-fit-hint{font-size:13px;margin:0 0 18px}
+.review-fit-channels{margin-top:8px}
+.review-contact{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;border-bottom:1px solid var(--line);font-size:13px}
+.review-contact strong{font-weight:500}
+.review-contact>span{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.review-contact svg{width:17px;height:17px}
+.review-contact.ready>span{color:var(--green)}
+.review-contact.needs-adjustment>span,.review-contact.offline>span{color:var(--warning)}
+.review-contact.checking>span{color:var(--accent)}
+.phone .review-sleep{margin-top:24px;border:0;border-top:1px solid var(--line);padding:20px 0 0;background:none;border-radius:0}
+.phone .review-sleep h2{font-size:17px;margin-bottom:6px}
+.phone .review-sleep p{font-size:12px;margin-bottom:12px}
+.phone .review-sleep .sleep-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.phone .review-sleep .sleep-options button{min-height:48px;padding:8px 5px;font-size:12px;line-height:1.4;border-radius:12px;white-space:normal}
+.phone .review-sleep .sleep-options [aria-pressed=true]{border:2px solid var(--accent);background:var(--tint);font-weight:600}
+.review-result-hero{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;background:var(--surface);margin-top:4px}
+.review-result-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b0e1be8,#0b0e1b90 50%,transparent 80%);z-index:0}
+.phone .review-result-hero>.review-wear-photo{aspect-ratio:1.75;border-radius:0;object-position:70% center}
+.review-result-hero>div{position:absolute;left:18px;bottom:22px;right:30%;z-index:1;color:#f4f4ff}
+.review-result-hero span{font-size:12px;color:#e0dced}
+.phone .review-result-hero h1{font-size:26px;line-height:1.2;margin:7px 0 0;letter-spacing:-.6px;color:#f4f4ff}
+:root[data-lang=zh] .phone .review-result-hero h1{font-size:26px}
+.phone .review-result-advice{font-size:17px;line-height:1.5;color:var(--text);margin:16px 0 23px;font-weight:500}
+.review-brainwaves{margin:0 0 22px}
+.review-brainwaves .section-head{margin:0 0 12px}
+.phone .review-brainwaves h2{font-size:17px}
+.review-brainwaves .report-eye-tabs{margin:0 0 8px}
+.phone .review-brainwaves .butterfly-plot{display:block;width:100%;height:auto;background:none}
+.review-wave-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.phone .review-band{display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 1px;min-height:44px;min-width:0;background:transparent;color:var(--muted);font-size:11px}
+.review-band i{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.review-band[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.review-plan{padding-top:18px;border-top:1px solid var(--line);margin-bottom:12px}
+.review-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.review-plan-card{min-width:0;border:1px solid var(--line);border-radius:16px;padding:14px 12px;background:var(--surface)}
+.review-plan-card>svg{width:24px;height:24px;color:var(--accent);margin-bottom:12px}
+.phone .review-plan-card h3{font-size:14px;font-weight:600;line-height:1.4;margin:0 0 12px}
+.review-plan-card dl{margin:0}
+.review-plan-card dl>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px;padding:5px 0;font-size:12px}
+.review-plan-card dt{color:var(--muted)}
+.review-plan-card dd{margin:0;color:var(--text);font-size:17px;font-variant-numeric:tabular-nums}
+.review-plan-card dd small{font-size:11px}
+.review-music-duration{display:flex;align-items:center;gap:6px;font-size:12px!important;margin:0 0 16px!important}
+.review-music-duration svg{width:16px;height:16px}
+.review-music-duration strong{margin-left:auto;color:var(--text);font-weight:500}
+.review-checkin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.phone .review-rating{background:var(--surface);border:1px solid var(--line);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;border-radius:12px;padding:8px 2px}
+.review-rating svg{width:26px;height:26px}
+.phone .review-rating[aria-pressed=true]{background:var(--tint);border:2px solid var(--accent)}
+.review-rating-feedback{min-height:20px;font-size:13px!important;margin:8px 0!important}
+.phone .review-result-actions>.primary{width:100%;margin:0;min-height:50px}
+.review-live-settings{border-top:1px solid var(--line);padding-top:16px;margin-bottom:20px}
+.review-live-settings .optical-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.phone .review-live-settings p{font-size:12px;margin:0}
+.phone .review-collection{padding:30px 0 22px}
+.phone .review-collection .calm-time strong{font-size:64px}
+.review-collection progress{display:block;width:100%;height:5px;margin:30px 0 16px;border:0;border-radius:10px;accent-color:var(--accent);background:var(--line)}
+.review-collection>span{font-size:13px;color:var(--muted)}
+.phone .review-unusable .state-symbol{margin-top:20px}
+@media(max-width:360px){.phone .review-result-hero h1{font-size:23px}.phone .review-plan-card{padding:12px 10px}.phone .review-plan-card h3{font-size:13px}.phone .review-sleep .sleep-options button{font-size:11px}.phone .review-result-advice{font-size:16px}}
+/* Review actions remain reachable on mobile outside the app frame. */
+@media(max-width:650px){body:has(.review-tools) .inspector{display:block;padding:18px 22px;border:0;background:#eeeaf8}body:has(.review-tools) .inspector>.version,body:has(.review-tools) .inspector>h2,body:has(.review-tools) .inspector>p:not(.review-copy),body:has(.review-tools) .inspector>a{display:none}body:has(.review-tools) .inspector .review-copy{margin:0 0 12px}body:has(.review-tools) .stage{min-height:100svh}}
+
+.workspace,.stage,.inspector{overflow-anchor:none}
+.phone .review-fit-hint{margin-bottom:12px}
+.phone .review-fit-channels .review-contact{min-height:38px}
+.phone .review-sleep{margin-top:18px;padding-top:16px}
+
+.phone .review-plan{border-top:0;padding-top:0}
+.review-tools{color:#292b43}
+.review-tools select{color:#554568;background:#faf8fe}
+body.review-embedded .inspector{display:none!important}
